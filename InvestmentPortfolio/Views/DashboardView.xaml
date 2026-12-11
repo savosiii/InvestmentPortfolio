@@ -1,0 +1,124 @@
+<UserControl x:Class="InvestmentPortfolio.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:InvestmentPortfolio.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel}"
+             d:DesignHeight="650" d:DesignWidth="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,12,0" Padding="17">
+                <StackPanel>
+                    <TextBlock Text="ВЛОЖЕНО" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Text="{Binding TotalInvested, StringFormat='{}{0:N2} ₽'}" FontSize="21" FontWeight="SemiBold" />
+                    <TextBlock Text="покупки с учётом комиссий" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,7,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,12,0" Padding="17">
+                <StackPanel>
+                    <TextBlock Text="ТЕКУЩАЯ СТОИМОСТЬ" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Text="{Binding CurrentValue, StringFormat='{}{0:N2} ₽'}" FontSize="21" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding OpenPositionsCount, StringFormat='Открытых позиций: {0}'}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,7,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="0,0,12,0" Padding="17">
+                <StackPanel>
+                    <TextBlock Text="ФИНАНСОВЫЙ РЕЗУЛЬТАТ" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Text="{Binding TotalProfit, StringFormat='{}{0:N2} ₽'}" FontSize="21" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="реализованный и нереализованный" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,7,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource CardStyle}" Padding="17">
+                <StackPanel>
+                    <TextBlock Text="ДОХОДНОСТЬ" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Text="{Binding ReturnPercent, StringFormat='{}{0:N2}%'}" FontSize="21" FontWeight="SemiBold" />
+                    <Button Content="Обновить данные" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding RefreshCommand}" Padding="10,3" Margin="0,5,0,0"
+                            HorizontalAlignment="Left" FontSize="10" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardStyle}" Padding="0" Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="20,18">
+                        <TextBlock Text="Состав портфеля" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="по текущим ценам" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="11" />
+                    </Grid>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Positions}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Актив" Binding="{Binding Ticker}" Width="*" />
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="80" />
+                            <DataGridTextColumn Header="Средняя" Binding="{Binding AveragePrice, StringFormat={}{0:N2}}" Width="90" />
+                            <DataGridTextColumn Header="Стоимость" Binding="{Binding MarketValue, StringFormat={}{0:N2}}" Width="100" />
+                            <DataGridTextColumn Header="Результат" Binding="{Binding FinancialResult, StringFormat={}{0:N2}}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Структура активов" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="Доля по рыночной стоимости" Foreground="{StaticResource MutedBrush}"
+                                   FontSize="11" Margin="0,6,0,20" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Positions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,17">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="62" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="52" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Ticker}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                        <Border Grid.Column="1" Height="8" Background="#EAF0F2" CornerRadius="4"
+                                                VerticalAlignment="Center" Margin="8,0">
+                                            <Border Width="{Binding AllocationWidth}" MaxWidth="180" Background="{StaticResource AccentBrush}"
+                                                    CornerRadius="4" HorizontalAlignment="Left" />
+                                        </Border>
+                                        <TextBlock Grid.Column="2" Text="{Binding AllocationPercent, StringFormat={}{0:N1}%}"
+                                                   HorizontalAlignment="Right" Foreground="{StaticResource MutedBrush}" FontSize="11" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
