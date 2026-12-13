@@ -28,6 +28,7 @@ public partial class App : Application
                 options => options.UseSqlite($"Data Source={databasePath}"),
                 contextLifetime: ServiceLifetime.Transient);
             services.AddSingleton<IDialogService, DialogService>();
+            services.AddSingleton<IThemeService, ThemeService>();
             services.AddSingleton<IViewModelFactory, ViewModelFactory>();
             services.AddTransient<DashboardViewModel>();
             services.AddTransient<AssetsViewModel>();

@@ -17,4 +17,6 @@ public class Asset
     public string TypeName => Type.ToDisplayName();
 
     public List<InvestmentTransaction> Transactions { get; set; } = [];
+
+    public override string ToString() => Ticker;
 }

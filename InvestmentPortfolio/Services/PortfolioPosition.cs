@@ -19,6 +19,4 @@ public class PortfolioPosition
     public decimal ReturnPercent { get; init; }
 
     public decimal AllocationPercent { get; set; }
-
-    public double AllocationWidth => (double)AllocationPercent * 2.4;
 }
