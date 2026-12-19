@@ -1,0 +1,48 @@
+<UserControl x:Class="InvestmentPortfolio.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:InvestmentPortfolio.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:LoginViewModel}">
+    <Grid Background="{StaticResource WindowBackgroundBrush}">
+        <Border Style="{StaticResource PanelStyle}" Width="440" Padding="32"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding ModeDescription}" Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap" Margin="0,8,0,22" />
+
+                <TextBlock Text="Имя пользователя" Style="{StaticResource FieldLabelStyle}" />
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" MaxLength="30" KeyDown="OnInputKeyDown" />
+
+                <TextBlock Text="Пароль" Style="{StaticResource FieldLabelStyle}" Margin="0,14,0,5" />
+                <PasswordBox x:Name="PasswordBox" PasswordChanged="OnPasswordChanged" MaxLength="128" KeyDown="OnInputKeyDown" />
+
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsRegistrationMode}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Text="Повторите пароль" Style="{StaticResource FieldLabelStyle}" Margin="0,14,0,5" />
+                    <PasswordBox x:Name="ConfirmationBox" PasswordChanged="OnConfirmationChanged" MaxLength="128" KeyDown="OnInputKeyDown" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource DangerBrush}"
+                           TextWrapping="Wrap" Margin="0,12,0,0" />
+                <Button Content="{Binding SubmitButtonText}" Command="{Binding SubmitCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}" Margin="0,20,0,10" />
+                <Button Content="{Binding SwitchModeButtonText}" Command="{Binding SwitchModeCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -9,3 +9,13 @@ public record TransactionTypeItem(TransactionType Value, string Name)
 {
     public override string ToString() => Name;
 }
+
+public record TransactionTypeFilterItem(TransactionType? Value, string Name)
+{
+    public override string ToString() => Name;
+}
+
+public record AssetFilterItem(int? Id, string Name)
+{
+    public override string ToString() => Name;
+}

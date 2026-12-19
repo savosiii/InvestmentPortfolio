@@ -118,7 +118,13 @@ public class AssetsViewModel : ViewModelBase
             return;
         }
 
-        if (currency.Length != 3)
+        if (ticker.Length > 20 || name.Length > 150)
+        {
+            _dialogService.ShowError("Тикер не должен превышать 20 символов, название — 150 символов.");
+            return;
+        }
+
+        if (currency.Length != 3 || !currency.All(char.IsAsciiLetter))
         {
             _dialogService.ShowError("Код валюты должен состоять из трёх букв, например RUB или USD.");
             return;
@@ -163,6 +169,7 @@ public class AssetsViewModel : ViewModelBase
         }
         catch (DbUpdateException)
         {
+            _context.ChangeTracker.Clear();
             _dialogService.ShowError("Не удалось сохранить актив. Проверьте введённые данные.");
         }
     }
@@ -174,9 +181,10 @@ public class AssetsViewModel : ViewModelBase
             return;
         }
 
-        if (_context.Transactions.Any(transaction => transaction.AssetId == SelectedAsset.Id))
+        if (_context.Transactions.Any(transaction => transaction.AssetId == SelectedAsset.Id)
+            || _context.ExchangeOrders.Any(order => order.AssetId == SelectedAsset.Id))
         {
-            _dialogService.ShowError("Нельзя удалить актив, по которому есть операции. Сначала удалите связанные операции.");
+            _dialogService.ShowError("Нельзя удалить актив, по которому есть операции или заявки. Сначала удалите связанные записи.");
             return;
         }
 
@@ -185,12 +193,20 @@ public class AssetsViewModel : ViewModelBase
             return;
         }
 
-        _context.Assets.Remove(SelectedAsset);
-        _context.SaveChanges();
-        var ticker = SelectedAsset.Ticker;
-        ClearForm();
-        LoadAssets();
-        StatusMessage = $"Актив {ticker} удалён.";
+        try
+        {
+            _context.Assets.Remove(SelectedAsset);
+            _context.SaveChanges();
+            var ticker = SelectedAsset.Ticker;
+            ClearForm();
+            LoadAssets();
+            StatusMessage = $"Актив {ticker} удалён.";
+        }
+        catch (DbUpdateException)
+        {
+            _context.ChangeTracker.Clear();
+            _dialogService.ShowError("Не удалось удалить актив. Обновите список и повторите попытку.");
+        }
     }
 
     private void ClearForm()

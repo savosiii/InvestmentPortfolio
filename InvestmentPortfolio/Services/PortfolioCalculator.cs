@@ -29,6 +29,7 @@ public static class PortfolioCalculator
 
             positions.Add(new PortfolioPosition
             {
+                AssetId = asset.Id,
                 Ticker = asset.Ticker,
                 Name = asset.Name,
                 Quantity = quantity,

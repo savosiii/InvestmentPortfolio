@@ -25,14 +25,21 @@ public partial class App : Application
 
             var services = new ServiceCollection();
             services.AddDbContext<InvestmentDbContext>(
-                options => options.UseSqlite($"Data Source={databasePath}"),
+                options => options.UseSqlite($"Data Source={databasePath};Default Timeout=5"),
                 contextLifetime: ServiceLifetime.Transient);
             services.AddSingleton<IDialogService, DialogService>();
-            services.AddSingleton<IThemeService, ThemeService>();
             services.AddSingleton<IViewModelFactory, ViewModelFactory>();
+            services.AddSingleton<UserSession>();
+            services.AddTransient<IAuthenticationService, AuthenticationService>();
+            services.AddTransient<ITradingService, TradingService>();
+            services.AddTransient<IUserManagementService, UserManagementService>();
+            services.AddTransient<LoginViewModel>();
             services.AddTransient<DashboardViewModel>();
             services.AddTransient<AssetsViewModel>();
             services.AddTransient<TransactionsViewModel>();
+            services.AddTransient<TradingViewModel>();
+            services.AddTransient<ProfileViewModel>();
+            services.AddTransient<AdminViewModel>();
             services.AddSingleton<MainViewModel>();
             _serviceProvider = services.BuildServiceProvider();
 

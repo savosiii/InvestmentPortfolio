@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 
@@ -20,15 +19,10 @@ public class ProfitBrushConverter : IValueConverter
 
         if (amount > 0)
         {
-            return Application.Current.Resources["ProfitBrush"] as Brush ?? ProfitBrush;
+            return ProfitBrush;
         }
 
-        if (amount < 0)
-        {
-            return Application.Current.Resources["LossBrush"] as Brush ?? LossBrush;
-        }
-
-        return Application.Current.Resources["MutedBrush"] as Brush ?? NeutralBrush;
+        return amount < 0 ? LossBrush : NeutralBrush;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

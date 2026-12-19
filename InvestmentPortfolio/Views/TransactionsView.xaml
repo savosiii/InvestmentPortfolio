@@ -6,41 +6,95 @@
              xmlns:vm="clr-namespace:InvestmentPortfolio.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:TransactionsViewModel}"
-             d:DesignHeight="650" d:DesignWidth="900">
-    <Grid TextElement.Foreground="{DynamicResource TextBrush}">
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <Grid TextElement.Foreground="{StaticResource TextBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="350" />
         </Grid.ColumnDefinitions>
 
-        <Border Style="{DynamicResource CardStyle}" Padding="0" Margin="0,0,16,0">
+        <Border Style="{StaticResource PanelStyle}" Padding="0" Margin="0,0,16,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Grid Margin="16,14">
+
+                <Border Background="{StaticResource SecondaryBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,0,0,1" Padding="12">
                     <StackPanel>
-                        <TextBlock Text="История операций" Style="{DynamicResource SectionTitleStyle}" />
-                        <TextBlock Text="Выберите строку для редактирования"
-                                   Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,4,0,0" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,8,0">
+                                <TextBlock Text="Поиск" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Тикер, название, контрагент или комментарий" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Text="Тип операции" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox ItemsSource="{Binding TransactionTypeFilters}" SelectedItem="{Binding SelectedTransactionTypeFilter}"
+                                          DisplayMemberPath="Name" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Актив" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox ItemsSource="{Binding FilterAssets}" SelectedItem="{Binding SelectedAssetFilter}"
+                                          DisplayMemberPath="Name" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,8,0">
+                                <TextBlock Text="С даты" Style="{StaticResource FieldLabelStyle}" />
+                                <DatePicker SelectedDate="{Binding DateFrom}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                <TextBlock Text="По дату" Style="{StaticResource FieldLabelStyle}" />
+                                <DatePicker SelectedDate="{Binding DateTo}" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Content="Сбросить" Command="{Binding ResetFiltersCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" VerticalAlignment="Bottom" Margin="0,0,8,0" />
+                            <Button Grid.Column="3" Content="Экспорт CSV" Command="{Binding ExportCsvCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" VerticalAlignment="Bottom" />
+                        </Grid>
+                        <TextBlock Text="{Binding FilterStatusMessage}" Foreground="{StaticResource DangerBrush}"
+                                   FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>
-                    <TextBlock Text="{Binding Transactions.Count, StringFormat='Записей: {0}'}" HorizontalAlignment="Right"
-                               VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" FontSize="11" />
+                </Border>
+
+                <Grid Grid.Row="1" Margin="16,14">
+                    <StackPanel>
+                        <TextBlock Text="История операций" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="Выберите строку для редактирования"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding VisibleOperationsSummary}" HorizontalAlignment="Right"
+                               VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" FontSize="11" />
                 </Grid>
-                <DataGrid Grid.Row="1" ItemsSource="{Binding Transactions}" SelectedItem="{Binding SelectedTransaction}">
+                <DataGrid Grid.Row="2" ItemsSource="{Binding Transactions}" SelectedItem="{Binding SelectedTransaction}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}" Width="100" />
-                        <DataGridTextColumn Header="Актив" Binding="{Binding Asset.Ticker}" Width="85" />
-                        <DataGridTextColumn Header="Операция" Binding="{Binding TypeName}" Width="90" />
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}" Width="90" />
+                        <DataGridTextColumn Header="Актив" Binding="{Binding Asset.Ticker}" Width="100" />
+                        <DataGridTextColumn Header="Операция" Binding="{Binding TypeName}" Width="85" />
+                        <DataGridTextColumn Header="Контрагент" Binding="{Binding CounterpartyName}" Width="100" />
                         <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="90" />
-                        <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="90" />
-                        <DataGridTextColumn Header="Итого" Binding="{Binding Total, StringFormat={}{0:N2}}" Width="100" />
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="85" />
+                        <DataGridTextColumn Header="Итого" Binding="{Binding Total, StringFormat={}{0:N2}}" Width="90" />
+                        <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
-                <TextBlock Grid.Row="1" Text="Операций пока нет. Добавьте первую покупку в форме справа."
+                <TextBlock Grid.Row="2" Text="Операции не найдены. Измените фильтры или добавьте новую операцию."
                            TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
-                           VerticalAlignment="Center" MaxWidth="340" Foreground="{DynamicResource MutedBrush}">
+                           VerticalAlignment="Center" MaxWidth="340" Foreground="{StaticResource MutedBrush}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -55,7 +109,7 @@
             </Grid>
         </Border>
 
-        <Border Grid.Column="1" Style="{DynamicResource CardStyle}">
+        <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -63,20 +117,20 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <StackPanel>
-                    <TextBlock Text="Данные операции" Style="{DynamicResource SectionTitleStyle}" />
-                    <TextBlock Text="При продаже проверяется остаток актива"
-                               Foreground="{DynamicResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,16" />
+                    <TextBlock Text="Данные операции" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Новая операция или изменение выбранной"
+                               Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,5,0,16" />
                 </StackPanel>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="Актив" Style="{DynamicResource FieldLabelStyle}" />
+                        <TextBlock Text="Актив" Style="{StaticResource FieldLabelStyle}" />
                         <ComboBox ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedAsset}"
                                   DisplayMemberPath="Ticker" />
-                        <TextBlock Text="Тип операции" Style="{DynamicResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBlock Text="Тип операции" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
                         <ComboBox ItemsSource="{Binding TransactionTypes}" SelectedItem="{Binding SelectedTransactionType}"
                                   DisplayMemberPath="Name" />
-                        <TextBlock Text="Дата" Style="{DynamicResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBlock Text="Дата" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
                         <DatePicker SelectedDate="{Binding Date}" />
                         <Grid Margin="0,12,0,0">
                             <Grid.ColumnDefinitions>
@@ -84,32 +138,35 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,6,0">
-                                <TextBlock Text="Количество" Style="{DynamicResource FieldLabelStyle}" />
+                                <TextBlock Text="Количество" Style="{StaticResource FieldLabelStyle}" />
                                 <TextBox Text="{Binding QuantityText, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="6,0,0,0">
-                                <TextBlock Text="Цена за единицу" Style="{DynamicResource FieldLabelStyle}" />
+                                <TextBlock Text="Цена за единицу" Style="{StaticResource FieldLabelStyle}" />
                                 <TextBox Text="{Binding PriceText, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
                         </Grid>
-                        <TextBlock Text="Комиссия" Style="{DynamicResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBlock Text="Комиссия" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
                         <TextBox Text="{Binding CommissionText, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Комментарий" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBox Text="{Binding Comment, UpdateSourceTrigger=PropertyChanged}" MaxLength="1000"
+                                 TextWrapping="Wrap" AcceptsReturn="True" MinHeight="60" VerticalContentAlignment="Top" />
                     </StackPanel>
                 </ScrollViewer>
 
                 <StackPanel Grid.Row="2" Margin="0,16,0,0">
-                    <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource AccentBrush}"
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource AccentBrush}"
                                TextWrapping="Wrap" Margin="0,0,0,8" />
-                    <Button Content="Сохранить" Style="{DynamicResource PrimaryButtonStyle}"
+                    <Button Content="Сохранить" Style="{StaticResource PrimaryButtonStyle}"
                             Command="{Binding SaveTransactionCommand}" />
                     <Grid Margin="0,8,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Button Content="Очистить форму" Style="{DynamicResource SecondaryButtonStyle}"
+                        <Button Content="Новая операция" Style="{StaticResource SecondaryButtonStyle}"
                                 Command="{Binding NewTransactionCommand}" Margin="0,0,4,0" />
-                        <Button Grid.Column="1" Content="Удалить" Style="{DynamicResource DangerButtonStyle}"
+                        <Button Grid.Column="1" Content="Удалить" Style="{StaticResource DangerButtonStyle}"
                                 Command="{Binding DeleteTransactionCommand}" Margin="4,0,0,0" />
                     </Grid>
                 </StackPanel>

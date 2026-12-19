@@ -1,0 +1,70 @@
+<UserControl x:Class="InvestmentPortfolio.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:InvestmentPortfolio.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:AdminViewModel}">
+    <Grid TextElement.Foreground="{StaticResource TextBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource PanelStyle}" Padding="0" Margin="0,0,16,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Margin="16,14">
+                    <TextBlock Text="Пользователи" Style="{StaticResource SectionTitleStyle}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Users.Count, StringFormat='Всего: {0}'}" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,10,0" />
+                        <Button Content="Обновить" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="9,4" FontSize="10" />
+                    </StackPanel>
+                </Grid>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding Username}" Width="*" />
+                        <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="130" />
+                        <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="120" />
+                        <DataGridTextColumn Header="Создан" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}" Width="100" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Новый пользователь" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Имя пользователя" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
+                    <TextBox Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}" MaxLength="30" />
+                    <TextBlock Text="Пароль / новый пароль" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
+                    <PasswordBox x:Name="PasswordBox" PasswordChanged="OnPasswordChanged" MaxLength="128" />
+                    <Button Content="Создать пользователя" Command="{Binding CreateUserCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" Margin="0,12,0,0" />
+
+                    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,24,0,20" />
+                    <TextBlock Text="Выбранный аккаунт" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="{Binding SelectedUserName}" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,4" />
+                    <TextBlock Text="Для сброса введите новый пароль в поле выше."
+                               Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,14" />
+                    <Button Content="Сбросить пароль" Command="{Binding ResetPasswordCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                    <Button Content="{Binding BlockButtonText}" Command="{Binding ToggleBlockCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" Margin="0,8,0,0" />
+                    <Button Content="Удалить пользователя" Command="{Binding DeleteUserCommand}"
+                            Style="{StaticResource DangerButtonStyle}" Margin="0,8,0,0" />
+
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusTextStyle}"
+                               Margin="0,16,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

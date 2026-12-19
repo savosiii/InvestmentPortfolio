@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1150" viewBox="0 0 1700 1150">
+<title>ER-диаграмма базы данных системы учёта инвестиций</title>
+<desc>Четыре таблицы, первичные и внешние ключи, связи в нотации Crow's Foot.</desc>
+<rect width="1700" height="1150" fill="#FFFFFF"/>
+<text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">ER-диаграмма базы данных</text>
+<text x="40" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Учёт личных инвестиций  |  SQLite, EF Core 8</text>
+<polyline points="470,235 525,235 525,255 580,255" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="477,228 477,242" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="483,228 483,242" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="555" cy="255" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="566,247 580,255" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="566,255 580,255" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="566,263 580,255" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="480" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">UserId</text>
+<text x="480" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">RESTRICT</text>
+<polyline points="150,460 150,590 520,590 520,285 580,285" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="150" cy="468" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="143,477 157,477" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="555" cy="285" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="566,277 580,285" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="566,285 580,285" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="566,293 580,285" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="170" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">CounterpartyUserId  ·  ON DELETE SET NULL</text>
+<polyline points="1260,235 1200,235 1200,225 1140,225" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1253,228 1253,242" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1247,228 1247,242" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1165" cy="225" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="1154,217 1140,225" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1154,225 1140,225" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1154,233 1140,225" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1190" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#626A73" text-anchor="middle" dominant-baseline="text-before-edge">AssetId</text>
+<text x="1200" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#626A73" text-anchor="middle" dominant-baseline="text-before-edge">RESTRICT</text>
+<polyline points="470,410 545,410 545,835 600,835" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="477,403 477,417" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="483,403 483,417" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="575" cy="835" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="586,827 600,835" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="586,835 600,835" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="586,843 600,835" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="480" y="425" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">UserId</text>
+<text x="480" y="445" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">CASCADE</text>
+<polyline points="1450,460 1450,865 1140,865" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1443,467 1457,467" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1443,473 1457,473" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1165" cy="865" r="5" fill="white" stroke="#8B939E" stroke-width="2"/>
+<polyline points="1154,857 1140,865" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1154,865 1140,865" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1154,873 1140,865" fill="none" stroke="#8B939E" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1240" y="840" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">AssetId  ·  ON DELETE CASCADE</text>
+<rect x="40" y="150" width="430" height="314" fill="#FFFFFF" stroke="#8B939E" stroke-width="1"/>
+<rect x="40" y="150" width="430" height="46" fill="#E9EDF1" stroke="#8B939E" stroke-width="1"/>
+<text x="52" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">USERS</text>
+<text x="458" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Пользователи</text>
+<rect x="40" y="196" width="430" height="28" fill="#F6F7F9" stroke="#8B939E" stroke-width="1"/>
+<text x="52" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Ключ</text>
+<text x="100" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Поле</text>
+<text x="458" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Тип</text>
+<text x="52" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PK</text>
+<text x="100" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Id</text>
+<text x="458" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="40,254 470,254" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Username</text>
+<text x="458" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(30)</text>
+<polyline points="40,284 470,284" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">UQ</text>
+<text x="100" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">NormalizedUsername</text>
+<text x="458" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(30)</text>
+<polyline points="40,314 470,314" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PasswordHash</text>
+<text x="458" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT</text>
+<polyline points="40,344 470,344" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PasswordSalt</text>
+<text x="458" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT</text>
+<polyline points="40,374 470,374" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">IsAdministrator</text>
+<text x="458" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">BOOLEAN</text>
+<polyline points="40,404 470,404" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="411" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">IsBlocked</text>
+<text x="458" y="411" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">BOOLEAN</text>
+<polyline points="40,434 470,434" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="52" y="441" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="100" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">CreatedAt</text>
+<text x="458" y="441" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DATETIME</text>
+<polyline points="40,464 470,464" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<rect x="580" y="110" width="560" height="404" fill="#FFFFFF" stroke="#8B939E" stroke-width="1"/>
+<rect x="580" y="110" width="560" height="46" fill="#E9EDF1" stroke="#8B939E" stroke-width="1"/>
+<text x="592" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">TRANSACTIONS</text>
+<text x="1128" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Операции</text>
+<rect x="580" y="156" width="560" height="28" fill="#F6F7F9" stroke="#8B939E" stroke-width="1"/>
+<text x="592" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Ключ</text>
+<text x="640" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Поле</text>
+<text x="1128" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Тип</text>
+<text x="592" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PK</text>
+<text x="640" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Id</text>
+<text x="1128" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="580,214 1140,214" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="221" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">FK</text>
+<text x="640" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">AssetId</text>
+<text x="1128" y="221" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="580,244 1140,244" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">FK</text>
+<text x="640" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">UserId</text>
+<text x="1128" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="580,274 1140,274" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">FK</text>
+<text x="640" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">CounterpartyUserId</text>
+<text x="1128" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER · NULL</text>
+<polyline points="580,304 1140,304" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">IDX</text>
+<text x="640" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">TradeGroupId</text>
+<text x="1128" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">UUID · NULL</text>
+<polyline points="580,334 1140,334" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Type</text>
+<text x="1128" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(10)</text>
+<polyline points="580,364 1140,364" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="371" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Date</text>
+<text x="1128" y="371" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DATETIME</text>
+<polyline points="580,394 1140,394" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Quantity</text>
+<text x="1128" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DECIMAL(18,6)</text>
+<polyline points="580,424 1140,424" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Price</text>
+<text x="1128" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DECIMAL(18,6)</text>
+<polyline points="580,454 1140,454" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Commission</text>
+<text x="1128" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DECIMAL(18,6)</text>
+<polyline points="580,484 1140,484" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="592" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="640" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Comment</text>
+<text x="1128" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(1000)</text>
+<polyline points="580,514 1140,514" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<rect x="1260" y="150" width="400" height="254" fill="#FFFFFF" stroke="#8B939E" stroke-width="1"/>
+<rect x="1260" y="150" width="400" height="46" fill="#E9EDF1" stroke="#8B939E" stroke-width="1"/>
+<text x="1272" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">ASSETS</text>
+<text x="1648" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Активы</text>
+<rect x="1260" y="196" width="400" height="28" fill="#F6F7F9" stroke="#8B939E" stroke-width="1"/>
+<text x="1272" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Ключ</text>
+<text x="1320" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Поле</text>
+<text x="1648" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Тип</text>
+<text x="1272" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PK</text>
+<text x="1320" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Id</text>
+<text x="1648" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="1260,254 1660,254" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1272" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">UQ</text>
+<text x="1320" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Ticker</text>
+<text x="1648" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(20)</text>
+<polyline points="1260,284 1660,284" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1272" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="1320" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Name</text>
+<text x="1648" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(150)</text>
+<polyline points="1260,314 1660,314" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1272" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="1320" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Type</text>
+<text x="1648" y="321" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(30)</text>
+<polyline points="1260,344 1660,344" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1272" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="1320" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Currency</text>
+<text x="1648" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">TEXT(3)</text>
+<polyline points="1260,374 1660,374" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1272" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="1320" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">CurrentPrice</text>
+<text x="1648" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DECIMAL(18,6)</text>
+<polyline points="1260,404 1660,404" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<rect x="600" y="720" width="540" height="222" fill="#FFFFFF" stroke="#8B939E" stroke-width="1"/>
+<rect x="600" y="720" width="540" height="46" fill="#E9EDF1" stroke="#8B939E" stroke-width="1"/>
+<text x="612" y="732" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PORTFOLIO_TARGETS</text>
+<text x="1128" y="734" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Целевые доли</text>
+<rect x="600" y="766" width="540" height="28" fill="#F6F7F9" stroke="#8B939E" stroke-width="1"/>
+<text x="612" y="773" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Ключ</text>
+<text x="660" y="773" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">Поле</text>
+<text x="1128" y="773" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">Тип</text>
+<text x="612" y="801" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">PK</text>
+<text x="660" y="800" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Id</text>
+<text x="1128" y="801" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="600,824 1140,824" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="612" y="831" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">FK</text>
+<text x="660" y="830" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">UserId</text>
+<text x="1128" y="831" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="600,854 1140,854" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="612" y="861" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">FK</text>
+<text x="660" y="860" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">AssetId</text>
+<text x="1128" y="861" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">INTEGER</text>
+<polyline points="600,884 1140,884" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="612" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge"></text>
+<text x="660" y="890" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">TargetAllocationPercent</text>
+<text x="1128" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">DECIMAL(5,2)</text>
+<polyline points="600,914 1140,914" fill="none" stroke="#E3E6EA" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="612" y="920" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">UNIQUE (UserId, AssetId)</text>
+<text x="40" y="990" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#202428" text-anchor="start" dominant-baseline="text-before-edge">Примечания</text>
+<text x="40" y="1024" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">• TradeGroupId объединяет связанные покупку и продажу; это индекс, а не внешний ключ.</text>
+<text x="40" y="1052" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">• Все поля NOT NULL, кроме CounterpartyUserId и TradeGroupId.</text>
+<text x="40" y="1080" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#626A73" text-anchor="start" dominant-baseline="text-before-edge">• Логические типы: DECIMAL / DATETIME / UUID хранятся в SQLite как TEXT, BOOLEAN — как INTEGER.</text>
+<text x="1660" y="1080" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#626A73" text-anchor="end" dominant-baseline="text-before-edge">|| — один    o| — ноль или один    o&lt; — ноль или несколько</text>
+</svg>

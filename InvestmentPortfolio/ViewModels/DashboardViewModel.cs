@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;
 using InvestmentPortfolio.Data;
@@ -16,26 +17,18 @@ public class DashboardViewModel : ViewModelBase
 {
     private static readonly SKColor[] AllocationColors =
     [
-        new SKColor(53, 103, 91),
-        new SKColor(78, 125, 150),
-        new SKColor(118, 145, 111),
-        new SKColor(91, 111, 137),
-        new SKColor(157, 132, 89),
-        new SKColor(128, 128, 128)
-    ];
-
-    private static readonly SKColor[] DarkAllocationColors =
-    [
-        new SKColor(101, 163, 141),
-        new SKColor(99, 151, 177),
-        new SKColor(139, 165, 128),
-        new SKColor(124, 144, 168),
-        new SKColor(183, 157, 108),
-        new SKColor(160, 160, 160)
+        new SKColor(147, 181, 225),
+        new SKColor(168, 195, 188),
+        new SKColor(216, 190, 168),
+        new SKColor(183, 179, 214),
+        new SKColor(168, 189, 212),
+        new SKColor(197, 203, 211)
     ];
 
     private readonly InvestmentDbContext _context;
-    private readonly IThemeService _themeService;
+    private readonly IDialogService _dialogService;
+    private readonly UserSession _session;
+    private Dictionary<int, decimal> _savedTargets = new();
     private decimal _totalInvested;
     private decimal _currentValue;
     private decimal _totalProfit;
@@ -45,18 +38,20 @@ public class DashboardViewModel : ViewModelBase
     private ISeries[] _investedSeries = [];
     private Axis[] _dateAxes = [];
     private Axis[] _valueAxes = [];
-    private SolidColorPaint _chartTextPaint = new(new SKColor(75, 85, 80));
-    private SolidColorPaint _tooltipBackgroundPaint = new(new SKColor(255, 255, 255, 245));
-    private bool _hasPositions;
     private bool _hasOperations;
-    private DateTime _lastUpdated;
+    private decimal _totalTargetPercent;
+    private string _targetStatusMessage = string.Empty;
 
-    public DashboardViewModel(InvestmentDbContext context, IThemeService themeService)
+    public DashboardViewModel(
+        InvestmentDbContext context,
+        IDialogService dialogService,
+        UserSession session)
     {
         _context = context;
-        _themeService = themeService;
-        _themeService.ThemeChanged += OnThemeChanged;
-        RefreshCommand = new RelayCommand(LoadData);
+        _dialogService = dialogService;
+        _session = session;
+        RefreshCommand = new RelayCommand(RefreshData);
+        SaveTargetsCommand = new RelayCommand(SaveTargets);
         LoadData();
     }
 
@@ -65,6 +60,33 @@ public class DashboardViewModel : ViewModelBase
     public ObservableCollection<PortfolioPosition> Positions { get; } = [];
 
     public ICommand RefreshCommand { get; }
+
+    public ICommand SaveTargetsCommand { get; }
+
+    public decimal TotalTargetPercent
+    {
+        get => _totalTargetPercent;
+        private set => SetProperty(ref _totalTargetPercent, value);
+    }
+
+    public string TargetStatusMessage
+    {
+        get => _targetStatusMessage;
+        private set => SetProperty(ref _targetStatusMessage, value);
+    }
+
+    public bool HasUnsavedTargetChanges
+    {
+        get
+        {
+            var currentTargets = Positions
+                .Where(position => position.TargetAllocationPercent > 0)
+                .ToDictionary(position => position.AssetId, position => position.TargetAllocationPercent);
+            return currentTargets.Count != _savedTargets.Count
+                || currentTargets.Any(item => !_savedTargets.TryGetValue(item.Key, out var savedValue)
+                    || savedValue != item.Value);
+        }
+    }
 
     public ISeries[] AllocationSeries
     {
@@ -90,34 +112,14 @@ public class DashboardViewModel : ViewModelBase
         private set => SetProperty(ref _valueAxes, value);
     }
 
-    public SolidColorPaint ChartTextPaint
-    {
-        get => _chartTextPaint;
-        private set => SetProperty(ref _chartTextPaint, value);
-    }
+    public SolidColorPaint ChartTextPaint { get; } = new(new SKColor(75, 85, 80));
 
-    public SolidColorPaint TooltipBackgroundPaint
-    {
-        get => _tooltipBackgroundPaint;
-        private set => SetProperty(ref _tooltipBackgroundPaint, value);
-    }
-
-    public bool HasPositions
-    {
-        get => _hasPositions;
-        private set => SetProperty(ref _hasPositions, value);
-    }
+    public SolidColorPaint TooltipBackgroundPaint { get; } = new(new SKColor(255, 255, 255, 245));
 
     public bool HasOperations
     {
         get => _hasOperations;
         private set => SetProperty(ref _hasOperations, value);
-    }
-
-    public DateTime LastUpdated
-    {
-        get => _lastUpdated;
-        private set => SetProperty(ref _lastUpdated, value);
     }
 
     public decimal TotalInvested
@@ -150,20 +152,36 @@ public class DashboardViewModel : ViewModelBase
         private set => SetProperty(ref _openPositionsCount, value);
     }
 
-    private void LoadData()
+    private void LoadData(bool preserveTargetEdits = false)
     {
+        var editedTargets = preserveTargetEdits
+            ? Positions.ToDictionary(position => position.AssetId, position => position.TargetAllocationPercent)
+            : null;
         _context.ChangeTracker.Clear();
+        var userId = _session.CurrentUser!.Id;
         var assets = _context.Assets
             .AsNoTracking()
-            .Include(asset => asset.Transactions)
+            .Include(asset => asset.Transactions.Where(transaction => transaction.UserId == userId))
             .ToList();
 
         var positions = PortfolioCalculator.Calculate(assets);
+        var portfolioValue = positions.Sum(position => position.MarketValue);
+        var targets = _context.PortfolioTargets.AsNoTracking()
+            .Where(target => target.UserId == userId)
+            .ToDictionary(target => target.AssetId, target => target.TargetAllocationPercent);
+        _savedTargets = new Dictionary<int, decimal>(targets);
         Positions.Clear();
         foreach (var position in positions)
         {
+            position.PortfolioValue = portfolioValue;
+            position.TargetAllocationPercent = editedTargets is not null
+                && editedTargets.TryGetValue(position.AssetId, out var editedTarget)
+                    ? editedTarget
+                    : targets.GetValueOrDefault(position.AssetId);
+            position.PropertyChanged += OnPositionPropertyChanged;
             Positions.Add(position);
         }
+        UpdateTargets();
 
         var operations = assets
             .SelectMany(asset => asset.Transactions)
@@ -174,14 +192,12 @@ public class DashboardViewModel : ViewModelBase
         TotalInvested = operations
             .Where(transaction => transaction.Type == TransactionType.Buy)
             .Sum(transaction => transaction.Quantity * transaction.Price + transaction.Commission);
-        CurrentValue = positions.Sum(position => position.MarketValue);
+        CurrentValue = portfolioValue;
         TotalProfit = positions.Sum(position => position.FinancialResult);
         ReturnPercent = TotalInvested == 0 ? 0 : TotalProfit / TotalInvested * 100;
         OpenPositionsCount = positions.Count(position => position.Quantity > 0);
-        HasPositions = positions.Count > 0;
         HasOperations = operations.Count > 0;
 
-        var allocationColors = _themeService.IsDarkTheme ? DarkAllocationColors : AllocationColors;
         AllocationSeries = positions
             .Where(position => position.MarketValue > 0)
             .Select((position, index) => new PieSeries<decimal>
@@ -189,7 +205,7 @@ public class DashboardViewModel : ViewModelBase
                 Values = [position.MarketValue],
                 Name = position.Ticker,
                 InnerRadius = 45,
-                Fill = new SolidColorPaint(allocationColors[index % allocationColors.Length])
+                Fill = new SolidColorPaint(AllocationColors[index % AllocationColors.Length])
             })
             .ToArray();
 
@@ -206,15 +222,7 @@ public class DashboardViewModel : ViewModelBase
             dateLabels.Add(operation.Date.ToString("dd.MM.yyyy"));
         }
 
-        var lineColor = _themeService.IsDarkTheme
-            ? new SKColor(143, 196, 176)
-            : new SKColor(53, 103, 91);
-        ChartTextPaint = new SolidColorPaint(_themeService.IsDarkTheme
-            ? new SKColor(220, 230, 225)
-            : new SKColor(75, 85, 80));
-        TooltipBackgroundPaint = new SolidColorPaint(_themeService.IsDarkTheme
-            ? new SKColor(42, 50, 47, 250)
-            : new SKColor(255, 255, 255, 245));
+        var lineColor = new SKColor(37, 99, 235);
         InvestedSeries =
         [
             new LineSeries<decimal>
@@ -244,18 +252,103 @@ public class DashboardViewModel : ViewModelBase
                 TextSize = 11
             }
         ];
-        LastUpdated = DateTime.Now;
     }
 
-    private void OnThemeChanged(object? sender, EventArgs e)
+    private void RefreshData()
     {
+        if (HasUnsavedTargetChanges && !_dialogService.Confirm(
+                "Обновление сбросит несохранённые целевые веса. Продолжить?", "Обновление портфеля"))
+        {
+            return;
+        }
+
         LoadData();
-        OnPropertyChanged(nameof(TotalProfit));
+        TargetStatusMessage = "Данные портфеля обновлены.";
+    }
+
+    private void SaveTargets()
+    {
+        if (Positions.Any(position => position.TargetAllocationPercent < 0 || position.TargetAllocationPercent > 100))
+        {
+            _dialogService.ShowError("Целевой вес каждого актива должен быть от 0 до 100%.");
+            return;
+        }
+
+        var total = Positions.Sum(position => position.TargetAllocationPercent);
+        if (total > 0 && Math.Abs(total - 100) > 0.001m)
+        {
+            _dialogService.ShowError($"Сумма целевых весов должна быть равна 100%. Сейчас: {total:0.##}%.");
+            return;
+        }
+
+        var userId = _session.CurrentUser!.Id;
+        var positionsByAsset = Positions.ToDictionary(position => position.AssetId);
+        var existingTargets = _context.PortfolioTargets.Where(target => target.UserId == userId).ToList();
+        var existingByAsset = existingTargets.ToDictionary(target => target.AssetId);
+        foreach (var target in existingTargets)
+        {
+            if (!positionsByAsset.TryGetValue(target.AssetId, out var position)
+                || position.TargetAllocationPercent <= 0)
+            {
+                _context.PortfolioTargets.Remove(target);
+            }
+            else if (target.TargetAllocationPercent != position.TargetAllocationPercent)
+            {
+                target.TargetAllocationPercent = position.TargetAllocationPercent;
+            }
+        }
+
+        foreach (var position in Positions.Where(position => position.TargetAllocationPercent > 0
+                     && !existingByAsset.ContainsKey(position.AssetId)))
+        {
+            _context.PortfolioTargets.Add(new PortfolioTarget
+            {
+                UserId = userId,
+                AssetId = position.AssetId,
+                TargetAllocationPercent = position.TargetAllocationPercent
+            });
+        }
+
+        try
+        {
+            _context.SaveChanges();
+            LoadData();
+            TargetStatusMessage = "Целевые веса сохранены.";
+        }
+        catch (DbUpdateException)
+        {
+            _context.ChangeTracker.Clear();
+            LoadData(preserveTargetEdits: true);
+            TargetStatusMessage = "Не удалось сохранить целевые веса. Изменения оставлены в форме.";
+            _dialogService.ShowError("Не удалось сохранить целевые веса. Повторите попытку.");
+        }
+    }
+
+    private void OnPositionPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PortfolioPosition.TargetAllocationPercent))
+        {
+            UpdateTargets();
+            TargetStatusMessage = HasUnsavedTargetChanges
+                ? "Есть несохранённые изменения."
+                : string.Empty;
+        }
+    }
+
+    private void UpdateTargets()
+    {
+        var targetsConfigured = Positions.Any(position => position.TargetAllocationPercent > 0);
+        foreach (var position in Positions)
+        {
+            position.TargetsConfigured = targetsConfigured;
+        }
+
+        TotalTargetPercent = Positions.Sum(position => position.TargetAllocationPercent);
+        OnPropertyChanged(nameof(HasUnsavedTargetChanges));
     }
 
     public override void Dispose()
     {
-        _themeService.ThemeChanged -= OnThemeChanged;
         _context.Dispose();
         base.Dispose();
     }

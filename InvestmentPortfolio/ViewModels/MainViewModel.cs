@@ -7,26 +7,49 @@ namespace InvestmentPortfolio.ViewModels;
 public class MainViewModel : ViewModelBase
 {
     private readonly IViewModelFactory _viewModelFactory;
-    private readonly IThemeService _themeService;
-    private ViewModelBase _currentViewModel = null!;
+    private readonly UserSession _session;
+    private ViewModelBase? _currentViewModel;
+    private LoginViewModel? _loginViewModel;
+    private bool _isAuthenticated;
 
-    public MainViewModel(IViewModelFactory viewModelFactory, IThemeService themeService)
+    public MainViewModel(IViewModelFactory viewModelFactory, UserSession session)
     {
         _viewModelFactory = viewModelFactory;
-        _themeService = themeService;
+        _session = session;
 
         ShowDashboardCommand = new RelayCommand(() => Navigate<DashboardViewModel>());
         ShowAssetsCommand = new RelayCommand(() => Navigate<AssetsViewModel>());
         ShowTransactionsCommand = new RelayCommand(() => Navigate<TransactionsViewModel>());
-        ToggleThemeCommand = new RelayCommand(ToggleTheme);
+        ShowTradingCommand = new RelayCommand(() => Navigate<TradingViewModel>());
+        ShowProfileCommand = new RelayCommand(() => Navigate<ProfileViewModel>());
+        ShowAdministrationCommand = new RelayCommand(() =>
+        {
+            if (IsAdministrator)
+            {
+                Navigate<AdminViewModel>();
+            }
+        });
+        LogoutCommand = new RelayCommand(ShowLogin);
 
-        Navigate<DashboardViewModel>();
+        ShowLogin();
     }
 
-    public ViewModelBase CurrentViewModel
+    public ViewModelBase? CurrentViewModel
     {
         get => _currentViewModel;
         private set => SetProperty(ref _currentViewModel, value);
+    }
+
+    public LoginViewModel? LoginViewModel
+    {
+        get => _loginViewModel;
+        private set => SetProperty(ref _loginViewModel, value);
+    }
+
+    public bool IsAuthenticated
+    {
+        get => _isAuthenticated;
+        private set => SetProperty(ref _isAuthenticated, value);
     }
 
     public bool IsDashboardActive => CurrentViewModel is DashboardViewModel;
@@ -35,7 +58,19 @@ public class MainViewModel : ViewModelBase
 
     public bool IsTransactionsActive => CurrentViewModel is TransactionsViewModel;
 
-    public string ThemeButtonText => _themeService.IsDarkTheme ? "Светлая тема" : "Тёмная тема";
+    public bool IsTradingActive => CurrentViewModel is TradingViewModel;
+
+    public bool IsProfileActive => CurrentViewModel is ProfileViewModel;
+
+    public bool IsAdministrationActive => CurrentViewModel is AdminViewModel;
+
+    public bool IsAdministrator => _session.CurrentUser?.IsAdministrator == true;
+
+    public string CurrentUserCaption => _session.CurrentUser is null
+        ? string.Empty
+        : IsAdministrator
+            ? $"{_session.CurrentUser.Username} · администратор"
+            : _session.CurrentUser.Username;
 
     public ICommand ShowDashboardCommand { get; }
 
@@ -43,26 +78,63 @@ public class MainViewModel : ViewModelBase
 
     public ICommand ShowTransactionsCommand { get; }
 
-    public ICommand ToggleThemeCommand { get; }
+    public ICommand ShowTradingCommand { get; }
+
+    public ICommand ShowProfileCommand { get; }
+
+    public ICommand ShowAdministrationCommand { get; }
+
+    public ICommand LogoutCommand { get; }
 
     private void Navigate<T>() where T : ViewModelBase
     {
+        if (!_session.IsAuthenticated)
+        {
+            return;
+        }
+
         CurrentViewModel?.Dispose();
         CurrentViewModel = _viewModelFactory.Create<T>();
+        NotifyNavigationChanged();
+    }
+
+    private void ShowLogin()
+    {
+        CurrentViewModel?.Dispose();
+        CurrentViewModel = null;
+        LoginViewModel?.Dispose();
+        _session.SignOut();
+        IsAuthenticated = false;
+        var loginViewModel = _viewModelFactory.Create<LoginViewModel>();
+        loginViewModel.LoginSucceeded += OnLoginSucceeded;
+        LoginViewModel = loginViewModel;
+        NotifyNavigationChanged();
+    }
+
+    private void NotifyNavigationChanged()
+    {
         OnPropertyChanged(nameof(IsDashboardActive));
         OnPropertyChanged(nameof(IsAssetsActive));
         OnPropertyChanged(nameof(IsTransactionsActive));
+        OnPropertyChanged(nameof(IsTradingActive));
+        OnPropertyChanged(nameof(IsProfileActive));
+        OnPropertyChanged(nameof(IsAdministrationActive));
     }
 
-    private void ToggleTheme()
+    private void OnLoginSucceeded(object? sender, EventArgs e)
     {
-        _themeService.SetTheme(!_themeService.IsDarkTheme);
-        OnPropertyChanged(nameof(ThemeButtonText));
+        IsAuthenticated = true;
+        OnPropertyChanged(nameof(IsAdministrator));
+        OnPropertyChanged(nameof(CurrentUserCaption));
+        LoginViewModel?.Dispose();
+        LoginViewModel = null;
+        Navigate<DashboardViewModel>();
     }
 
     public override void Dispose()
     {
-        CurrentViewModel.Dispose();
+        CurrentViewModel?.Dispose();
+        LoginViewModel?.Dispose();
         base.Dispose();
     }
 }

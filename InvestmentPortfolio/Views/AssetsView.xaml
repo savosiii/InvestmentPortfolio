@@ -7,13 +7,13 @@
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:AssetsViewModel}"
              d:DesignHeight="650" d:DesignWidth="900">
-    <Grid TextElement.Foreground="{DynamicResource TextBrush}">
+    <Grid TextElement.Foreground="{StaticResource TextBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="350" />
         </Grid.ColumnDefinitions>
 
-        <Border Style="{DynamicResource CardStyle}" Padding="0" Margin="0,0,16,0">
+        <Border Style="{StaticResource PanelStyle}" Padding="0" Margin="0,0,16,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -21,12 +21,12 @@
                 </Grid.RowDefinitions>
                 <Grid Margin="16,14">
                     <StackPanel>
-                        <TextBlock Text="Список активов" Style="{DynamicResource SectionTitleStyle}" />
+                        <TextBlock Text="Список активов" Style="{StaticResource SectionTitleStyle}" />
                         <TextBlock Text="Выберите строку для редактирования"
-                                   Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,4,0,0" />
+                                   Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,4,0,0" />
                     </StackPanel>
                     <TextBlock Text="{Binding Assets.Count, StringFormat='Всего: {0}'}" HorizontalAlignment="Right"
-                               VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" FontSize="11" />
+                               VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" FontSize="11" />
                 </Grid>
                 <DataGrid Grid.Row="1" ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedAsset}">
                     <DataGrid.Columns>
@@ -39,7 +39,7 @@
                 </DataGrid>
                 <TextBlock Grid.Row="1" Text="Активов пока нет. Заполните форму справа и сохраните первый актив."
                            TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
-                           VerticalAlignment="Center" MaxWidth="340" Foreground="{DynamicResource MutedBrush}">
+                           VerticalAlignment="Center" MaxWidth="340" Foreground="{StaticResource MutedBrush}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Visibility" Value="Collapsed" />
@@ -54,7 +54,7 @@
             </Grid>
         </Border>
 
-        <Border Grid.Column="1" Style="{DynamicResource CardStyle}">
+        <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -62,18 +62,18 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <StackPanel>
-                    <TextBlock Text="Данные актива" Style="{DynamicResource SectionTitleStyle}" />
-                    <TextBlock Text="Заполните поля и нажмите «Сохранить»"
-                               Foreground="{DynamicResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,16" />
+                    <TextBlock Text="Данные актива" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="Новый актив или изменение выбранного"
+                               Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,5,0,16" />
                 </StackPanel>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="Тикер" Style="{DynamicResource FieldLabelStyle}" />
+                        <TextBlock Text="Тикер" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Text="{Binding Ticker, UpdateSourceTrigger=PropertyChanged}" MaxLength="20" />
-                        <TextBlock Text="Название" Style="{DynamicResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBlock Text="Название" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
                         <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="150" />
-                        <TextBlock Text="Тип актива" Style="{DynamicResource FieldLabelStyle}" Margin="0,12,0,5" />
+                        <TextBlock Text="Тип актива" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,5" />
                         <ComboBox ItemsSource="{Binding AssetTypes}" SelectedItem="{Binding SelectedAssetType}"
                                   DisplayMemberPath="Name" />
                         <Grid Margin="0,12,0,0">
@@ -82,11 +82,11 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,6,0">
-                                <TextBlock Text="Валюта" Style="{DynamicResource FieldLabelStyle}" />
+                                <TextBlock Text="Валюта" Style="{StaticResource FieldLabelStyle}" />
                                 <TextBox Text="{Binding Currency, UpdateSourceTrigger=PropertyChanged}" MaxLength="3" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="6,0,0,0">
-                                <TextBlock Text="Текущая цена" Style="{DynamicResource FieldLabelStyle}" />
+                                <TextBlock Text="Текущая цена" Style="{StaticResource FieldLabelStyle}" />
                                 <TextBox Text="{Binding CurrentPriceText, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
                         </Grid>
@@ -94,18 +94,18 @@
                 </ScrollViewer>
 
                 <StackPanel Grid.Row="2" Margin="0,16,0,0">
-                    <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource AccentBrush}"
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource AccentBrush}"
                                TextWrapping="Wrap" Margin="0,0,0,8" />
-                    <Button Content="Сохранить" Style="{DynamicResource PrimaryButtonStyle}"
+                    <Button Content="Сохранить" Style="{StaticResource PrimaryButtonStyle}"
                             Command="{Binding SaveAssetCommand}" />
                     <Grid Margin="0,8,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Button Content="Очистить форму" Style="{DynamicResource SecondaryButtonStyle}"
+                        <Button Content="Новый актив" Style="{StaticResource SecondaryButtonStyle}"
                                 Command="{Binding NewAssetCommand}" Margin="0,0,4,0" />
-                        <Button Grid.Column="1" Content="Удалить" Style="{DynamicResource DangerButtonStyle}"
+                        <Button Grid.Column="1" Content="Удалить" Style="{StaticResource DangerButtonStyle}"
                                 Command="{Binding DeleteAssetCommand}" Margin="4,0,0,0" />
                     </Grid>
                 </StackPanel>

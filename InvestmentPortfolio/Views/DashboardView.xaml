@@ -9,7 +9,7 @@
              d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel}"
              d:DesignHeight="850" d:DesignWidth="900">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                  TextElement.Foreground="{DynamicResource TextBrush}">
+                  TextElement.Foreground="{StaticResource TextBrush}">
         <Grid Margin="0,0,4,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -17,7 +17,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Border Style="{DynamicResource CardStyle}" Padding="0">
+            <Border Style="{StaticResource PanelStyle}" Padding="0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -27,33 +27,31 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Margin="18,15">
-                        <TextBlock Text="Вложено" Style="{DynamicResource FieldLabelStyle}" />
+                        <TextBlock Text="Вложено" Style="{StaticResource FieldLabelStyle}" />
                         <TextBlock Text="{Binding TotalInvested, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold" />
-                        <TextBlock Text="Покупки с учётом комиссий" Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
 
-                    <Border Grid.Column="1" Width="1" Background="{DynamicResource BorderBrush}" HorizontalAlignment="Left" />
+                    <Border Grid.Column="1" Width="1" Background="{StaticResource BorderBrush}" HorizontalAlignment="Left" />
                     <StackPanel Grid.Column="1" Margin="18,15">
-                        <TextBlock Text="Текущая стоимость" Style="{DynamicResource FieldLabelStyle}" />
+                        <TextBlock Text="Текущая стоимость" Style="{StaticResource FieldLabelStyle}" />
                         <TextBlock Text="{Binding CurrentValue, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding OpenPositionsCount, StringFormat='Открытых позиций: {0}'}" Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding OpenPositionsCount, StringFormat='Открытых позиций: {0}'}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
 
-                    <Border Grid.Column="2" Width="1" Background="{DynamicResource BorderBrush}" HorizontalAlignment="Left" />
+                    <Border Grid.Column="2" Width="1" Background="{StaticResource BorderBrush}" HorizontalAlignment="Left" />
                     <StackPanel Grid.Column="2" Margin="18,15">
-                        <TextBlock Text="Финансовый результат" Style="{DynamicResource FieldLabelStyle}" />
+                        <TextBlock Text="Финансовый результат" Style="{StaticResource FieldLabelStyle}" />
                         <TextBlock Text="{Binding TotalProfit, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold"
                                    Foreground="{Binding TotalProfit, Converter={StaticResource ProfitBrushConverter}}" />
-                        <TextBlock Text="С учётом открытых и закрытых позиций" Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
 
-                    <Border Grid.Column="3" Width="1" Background="{DynamicResource BorderBrush}" HorizontalAlignment="Left" />
+                    <Border Grid.Column="3" Width="1" Background="{StaticResource BorderBrush}" HorizontalAlignment="Left" />
                     <Grid Grid.Column="3" Margin="18,15">
                         <StackPanel>
-                            <TextBlock Text="Доходность" Style="{DynamicResource FieldLabelStyle}" />
+                            <TextBlock Text="Доходность" Style="{StaticResource FieldLabelStyle}" />
                             <TextBlock Text="{Binding ReturnPercent, StringFormat='{}{0:N2}%'}" FontSize="20" FontWeight="SemiBold" />
                         </StackPanel>
-                        <Button Content="Обновить" Style="{DynamicResource SecondaryButtonStyle}"
+                        <Button Content="Обновить" Style="{StaticResource SecondaryButtonStyle}"
                                 Command="{Binding RefreshCommand}" HorizontalAlignment="Right" VerticalAlignment="Center"
                                 Padding="12,5" FontSize="11" />
                     </Grid>
@@ -66,27 +64,45 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <Border Style="{DynamicResource CardStyle}" Padding="0" Margin="0,0,16,0">
+                <Border Style="{StaticResource PanelStyle}" Padding="0" Margin="0,0,16,0">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <Grid Margin="16,14">
-                            <TextBlock Text="Состав портфеля" Style="{DynamicResource SectionTitleStyle}" />
-                            <TextBlock Text="По текущим ценам" HorizontalAlignment="Right" VerticalAlignment="Center"
-                                       Foreground="{DynamicResource MutedBrush}" FontSize="11" />
+                            <StackPanel>
+                                <TextBlock Text="Активы в портфеле" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="{Binding TargetStatusMessage}" Foreground="{StaticResource MutedBrush}"
+                                           FontSize="12" TextWrapping="Wrap" MaxWidth="360" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TotalTargetPercent, StringFormat='Сумма долей: {0:0.##}%'}"
+                                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <Button Content="Сохранить доли" Command="{Binding SaveTargetsCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" />
+                            </StackPanel>
                         </Grid>
-                        <DataGrid Grid.Row="1" ItemsSource="{Binding Positions}">
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Positions}" IsReadOnly="False"
+                                  HorizontalScrollBarVisibility="Auto">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Актив" Binding="{Binding Ticker}" Width="*" />
-                                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="90" />
-                                <DataGridTextColumn Header="Средняя цена" Binding="{Binding AveragePrice, StringFormat={}{0:N2}}" Width="100" />
-                                <DataGridTextColumn Header="Стоимость" Binding="{Binding MarketValue, StringFormat={}{0:N2}}" Width="100" />
-                                <DataGridTextColumn Header="Результат" Binding="{Binding FinancialResult, StringFormat={}{0:N2}}" Width="100">
+                                <DataGridTextColumn Header="Актив" Binding="{Binding Ticker}" Width="90" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="90" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Средняя цена" Binding="{Binding AveragePrice, StringFormat={}{0:N2}}" Width="105" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Стоимость" Binding="{Binding MarketValue, StringFormat={}{0:N2}}" Width="95" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Результат" Binding="{Binding FinancialResult, StringFormat={}{0:N2}}" Width="95" IsReadOnly="True">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Foreground" Value="{Binding FinancialResult, Converter={StaticResource ProfitBrushConverter}}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Цель, %" Binding="{Binding TargetAllocationPercent, StringFormat={}{0:0.##}, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                                <DataGridTextColumn Header="Откл., %" Binding="{Binding DeviationDisplay}" Width="85" IsReadOnly="True" />
+                                <DataGridTextColumn Header="Ребаланс" Binding="{Binding RebalanceDisplay}" Width="110" IsReadOnly="True">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{Binding RebalanceDisplayAmount, Converter={StaticResource ProfitBrushConverter}}" />
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
@@ -95,7 +111,7 @@
                         <TextBlock Grid.Row="1"
                                    Text="Операций пока нет. Добавьте первую покупку на вкладке «Операции»."
                                    TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" MaxWidth="340" Foreground="{DynamicResource MutedBrush}">
+                                   VerticalAlignment="Center" MaxWidth="340" Foreground="{StaticResource MutedBrush}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed" />
@@ -110,16 +126,15 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="1" Style="{DynamicResource CardStyle}">
+                <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Структура портфеля" Style="{DynamicResource SectionTitleStyle}" />
-                            <TextBlock Text="Доли по рыночной стоимости" Foreground="{DynamicResource MutedBrush}"
-                                       FontSize="11" Margin="0,5,0,8" />
+                            <TextBlock Text="Структура портфеля" Style="{StaticResource SectionTitleStyle}"
+                                       Margin="0,0,0,8" />
                         </StackPanel>
                         <lvc:PieChart Grid.Row="1"
                                       Series="{Binding AllocationSeries}"
@@ -128,39 +143,31 @@
                                       LegendTextPaint="{Binding ChartTextPaint}"
                                       TooltipTextPaint="{Binding ChartTextPaint}"
                                       TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
-                                      Background="{DynamicResource PanelBackgroundBrush}"
+                                      Background="{StaticResource PanelBackgroundBrush}"
                                       MinHeight="280" />
                     </Grid>
                 </Border>
             </Grid>
 
-            <Border Grid.Row="2" Style="{DynamicResource CardStyle}" Margin="0,16,0,0">
+            <Border Grid.Row="2" Style="{StaticResource PanelStyle}" Margin="0,16,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <Grid Margin="0,0,0,8">
-                        <StackPanel>
-                            <TextBlock Text="Динамика вложений" Style="{DynamicResource SectionTitleStyle}" />
-                            <TextBlock Text="Нарастающий итог по операциям" Foreground="{DynamicResource MutedBrush}"
-                                       FontSize="11" Margin="0,5,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{Binding LastUpdated, StringFormat='Обновлено: {0:HH:mm}'}"
-                                   HorizontalAlignment="Right" VerticalAlignment="Top"
-                                   Foreground="{DynamicResource MutedBrush}" FontSize="11" />
-                    </Grid>
+                    <TextBlock Text="Динамика вложений" Style="{StaticResource SectionTitleStyle}"
+                               Margin="0,0,0,12" />
                     <lvc:CartesianChart Grid.Row="1"
                                         Series="{Binding InvestedSeries}"
                                         XAxes="{Binding DateAxes}"
                                         YAxes="{Binding ValueAxes}"
                                         TooltipTextPaint="{Binding ChartTextPaint}"
                                         TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}"
-                                        Background="{DynamicResource PanelBackgroundBrush}"
+                                        Background="{StaticResource PanelBackgroundBrush}"
                                         Height="250" />
                     <TextBlock Grid.Row="1" Text="После добавления операций здесь появится график."
                                HorizontalAlignment="Center" VerticalAlignment="Center"
-                               Foreground="{DynamicResource MutedBrush}">
+                               Foreground="{StaticResource MutedBrush}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
