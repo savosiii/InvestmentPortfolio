@@ -19,14 +19,17 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
             return ServiceResult.Error("Необходимо войти в аккаунт.");
         }
 
-        if (quantity <= 0)
+        if (!DecimalInput.IsValidPositiveAmount(quantity))
         {
-            return ServiceResult.Error("Количество должно быть больше нуля.");
+            return ServiceResult.Error(
+                "Количество должно быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
         }
 
-        if (type == OrderType.Limit && (limitPrice is null || limitPrice <= 0))
+        if (type == OrderType.Limit
+            && (!limitPrice.HasValue || !DecimalInput.IsValidPositiveAmount(limitPrice.Value)))
         {
-            return ServiceResult.Error("Цена лимитной заявки должна быть больше нуля.");
+            return ServiceResult.Error(
+                "Цена лимитной заявки должна быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
         }
 
         using var databaseTransaction = context.Database.BeginTransaction(IsolationLevel.Serializable);
@@ -149,18 +152,20 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
             foreach (var restingOrder in candidates)
             {
                 var price = restingOrder.LimitPrice!.Value;
-                var quantity = decimal.Min(incomingOrder.RemainingQuantity, restingOrder.RemainingQuantity);
-                var value = quantity * price;
                 var buyOrder = incomingOrder.Side == OrderSide.Buy ? incomingOrder : restingOrder;
                 var sellOrder = incomingOrder.Side == OrderSide.Sell ? incomingOrder : restingOrder;
-                var buyerCommission = GetIncrementalCommission(buyOrder, value);
-                var sellerCommission = GetIncrementalCommission(sellOrder, value);
-
-                if (context.GetAvailableCash(buyOrder.UserId, buyOrder.Id) < value + buyerCommission
+                var quantity = decimal.Min(incomingOrder.RemainingQuantity, restingOrder.RemainingQuantity);
+                var availableCash = context.GetAvailableCash(buyOrder.UserId, buyOrder.Id);
+                quantity = LimitBuyQuantityByAvailableCash(buyOrder, price, quantity, availableCash);
+                if (quantity <= 0
                     || context.GetTradableQuantity(sellOrder.UserId, asset.Id, sellOrder.Id) < quantity)
                 {
                     continue;
                 }
+
+                var value = quantity * price;
+                var buyerCommission = GetIncrementalCommission(buyOrder, value);
+                var sellerCommission = GetIncrementalCommission(sellOrder, value);
 
                 ExecuteTrade(incomingOrder, restingOrder, buyOrder, sellOrder, asset,
                     quantity, price, buyerCommission, sellerCommission);
@@ -268,6 +273,47 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
     private static decimal GetIncrementalCommission(ExchangeOrder order, decimal value) =>
         ExchangeRules.CalculateCommission(order.ExecutedValue + value) - order.CommissionPaid;
 
+    private static decimal LimitBuyQuantityByAvailableCash(
+        ExchangeOrder buyOrder,
+        decimal price,
+        decimal requestedQuantity,
+        decimal availableCash)
+    {
+        if (requestedQuantity <= 0 || availableCash <= 0)
+        {
+            return 0;
+        }
+
+        decimal GetTotalCost(decimal quantity)
+        {
+            var value = quantity * price;
+            return value + GetIncrementalCommission(buyOrder, value);
+        }
+
+        if (GetTotalCost(requestedQuantity) <= availableCash)
+        {
+            return requestedQuantity;
+        }
+
+        var low = 0L;
+        var high = decimal.ToInt64(decimal.Truncate(requestedQuantity * 1_000_000m));
+        while (low < high)
+        {
+            var middle = low + (high - low + 1) / 2;
+            var quantity = middle / 1_000_000m;
+            if (GetTotalCost(quantity) <= availableCash)
+            {
+                low = middle;
+            }
+            else
+            {
+                high = middle - 1;
+            }
+        }
+
+        return low / 1_000_000m;
+    }
+
     private static ServiceResult BuildResult(ExchangeOrder order)
     {
         var executed = order.ExecutedQuantity;
@@ -286,8 +332,13 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
             return ServiceResult.Ok($"Лимитная заявка №{order.Id} размещена в стакане.");
         }
 
-        return executed > 0
-            ? ServiceResult.Ok($"Исполнено {executed:0.######}; остаток отменён из-за отсутствия доступной ликвидности.")
-            : ServiceResult.Ok("Рыночная заявка отменена: подходящих встречных заявок сейчас нет.");
+        if (executed > 0)
+        {
+            return ServiceResult.Ok(
+                $"Исполнено {executed:0.######}; остаток отменён из-за отсутствия доступной ликвидности.");
+        }
+
+        return ServiceResult.Error(
+            "Рыночная заявка не исполнена: подходящих встречных заявок или достаточно доступных средств сейчас нет.");
     }
 }

@@ -196,7 +196,7 @@ public class TradingViewModel : ViewModelBase
     public decimal? Spread => BestBid.HasValue && BestAsk.HasValue ? BestAsk - BestBid : null;
 
     public decimal EstimatedValue => GetEstimatedPrice() is decimal price
-        && DecimalInput.TryParse(QuantityText, out var quantity)
+        && DecimalInput.TryParsePositive(QuantityText, out var quantity)
             ? quantity * price
             : 0;
 
@@ -220,18 +220,20 @@ public class TradingViewModel : ViewModelBase
             return;
         }
 
-        if (!DecimalInput.TryParse(QuantityText, out var quantity) || quantity <= 0)
+        if (!DecimalInput.TryParsePositive(QuantityText, out var quantity))
         {
-            _dialogService.ShowError("Количество должно быть больше нуля.");
+            _dialogService.ShowError(
+                "Количество должно быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
             return;
         }
 
         decimal? limitPrice = null;
         if (IsLimitOrder)
         {
-            if (!DecimalInput.TryParse(PriceText, out var price) || price <= 0)
+            if (!DecimalInput.TryParsePositive(PriceText, out var price))
             {
-                _dialogService.ShowError("Цена лимитной заявки должна быть больше нуля.");
+                _dialogService.ShowError(
+                    "Цена лимитной заявки должна быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
                 return;
             }
             limitPrice = price;
@@ -245,6 +247,7 @@ public class TradingViewModel : ViewModelBase
             limitPrice);
         if (!result.Success)
         {
+            StatusMessage = string.Empty;
             _dialogService.ShowError(result.Message);
             Reload();
             return;
@@ -265,6 +268,7 @@ public class TradingViewModel : ViewModelBase
         var result = _tradingService.CancelOrder(SelectedOrder.Id);
         if (!result.Success)
         {
+            StatusMessage = string.Empty;
             _dialogService.ShowError(result.Message);
             Reload();
             return;
@@ -415,7 +419,7 @@ public class TradingViewModel : ViewModelBase
     {
         if (IsLimitOrder)
         {
-            return DecimalInput.TryParse(PriceText, out var price) ? price : null;
+            return DecimalInput.TryParsePositive(PriceText, out var price) ? price : null;
         }
 
         return SelectedSide.Value == OrderSide.Buy ? BestAsk : BestBid;

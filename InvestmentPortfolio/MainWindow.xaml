@@ -14,10 +14,19 @@
 
         <Border Background="{StaticResource PanelBackgroundBrush}"
                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
-                Padding="24,0" Height="54">
+                Padding="24,0" Height="58">
             <Grid>
-                <TextBlock Text="Учёт инвестиций" FontSize="18" FontWeight="SemiBold"
-                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentBrush}" CornerRadius="6" Width="32" Height="32"
+                            Margin="0,0,12,0">
+                        <TextBlock Text="₽" Foreground="White" FontWeight="Bold" FontSize="17"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Мои инвестиции" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="Личный кабинет" FontSize="10" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock Text="{Binding CurrentUserCaption}" Foreground="{StaticResource MutedBrush}"
                                VerticalAlignment="Center" Margin="0,0,16,0"

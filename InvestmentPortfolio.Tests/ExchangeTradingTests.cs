@@ -339,6 +339,123 @@ public class ExchangeTradingTests
         Assert.Equal(999_889.94m, context.GetAvailableCash(user.Id));
     }
 
+    [Fact]
+    public void MarketBuy_WithLimitedCash_PartiallyFillsBestAskBeforeWorsePrice()
+    {
+        using var connection = AuthenticationServiceTests.CreateOpenConnection();
+        using var context = CreateContext(connection);
+        var largeSeller = AuthenticationServiceTests.CreateUser("largeSeller");
+        var smallSeller = AuthenticationServiceTests.CreateUser("smallSeller");
+        var buyer = AuthenticationServiceTests.CreateUser("buyer");
+        buyer.CashBalance = 1_500m;
+        var asset = SeedAsset(context, largeSeller, 100);
+        context.Users.AddRange(smallSeller, buyer);
+        context.Transactions.Add(new InvestmentTransaction
+        {
+            User = smallSeller,
+            Asset = asset,
+            Type = TransactionType.Buy,
+            Quantity = 10,
+            Price = 90,
+            Date = DateTime.Today
+        });
+        context.SaveChanges();
+        var session = new UserSession();
+        var service = new TradingService(context, session);
+
+        session.SignIn(largeSeller);
+        Assert.True(service.PlaceOrder(asset.Id, OrderSide.Sell, OrderType.Limit, 100, 100).Success);
+        session.SignIn(smallSeller);
+        Assert.True(service.PlaceOrder(asset.Id, OrderSide.Sell, OrderType.Limit, 10, 101).Success);
+
+        session.SignIn(buyer);
+        var result = service.PlaceOrder(asset.Id, OrderSide.Buy, OrderType.Market, 20);
+
+        Assert.True(result.Success);
+        var buyerTrade = Assert.Single(context.Transactions.Where(transaction =>
+            transaction.UserId == buyer.Id && transaction.TradeGroupId != null));
+        Assert.Equal(100m, buyerTrade.Price);
+        Assert.InRange(buyerTrade.Quantity, 0.000001m, 19.999999m);
+        Assert.Equal(100m - buyerTrade.Quantity,
+            context.ExchangeOrders.Single(order => order.UserId == largeSeller.Id).RemainingQuantity);
+        var worseAsk = context.ExchangeOrders.Single(order => order.UserId == smallSeller.Id);
+        Assert.Equal(OrderStatus.Open, worseAsk.Status);
+        Assert.Equal(10m, worseAsk.RemainingQuantity);
+        Assert.InRange(buyer.CashBalance, 0m, 100m);
+    }
+
+    [Fact]
+    public void MarketBuy_WithoutLiquidity_ReturnsErrorAndCancelsOrder()
+    {
+        using var connection = AuthenticationServiceTests.CreateOpenConnection();
+        using var context = CreateContext(connection);
+        var buyer = AuthenticationServiceTests.CreateUser("buyer");
+        var asset = SeedAsset(context, buyer, 0);
+        buyer.CashBalance = 1_000m;
+        context.SaveChanges();
+        var session = new UserSession();
+        session.SignIn(buyer);
+        var service = new TradingService(context, session);
+
+        var result = service.PlaceOrder(asset.Id, OrderSide.Buy, OrderType.Market, 1);
+
+        Assert.False(result.Success);
+        Assert.Contains("не исполнена", result.Message);
+        var order = context.ExchangeOrders.Single();
+        Assert.Equal(OrderStatus.Cancelled, order.Status);
+        Assert.Equal(0m, order.ExecutedQuantity);
+    }
+
+    [Fact]
+    public void AvailableQuantity_FractionalTransactions_IsSummedExactly()
+    {
+        using var connection = AuthenticationServiceTests.CreateOpenConnection();
+        using var context = CreateContext(connection);
+        var user = AuthenticationServiceTests.CreateUser("alice");
+        var asset = new Asset { Ticker = "FUND", Name = "Паевой фонд", CurrentPrice = 100m };
+        context.Users.Add(user);
+        context.Assets.Add(asset);
+        context.Transactions.AddRange(
+            new InvestmentTransaction
+            {
+                User = user,
+                Asset = asset,
+                Type = TransactionType.Buy,
+                Quantity = 0.1m,
+                Price = 100m,
+                Date = DateTime.Today
+            },
+            new InvestmentTransaction
+            {
+                User = user,
+                Asset = asset,
+                Type = TransactionType.Buy,
+                Quantity = 0.2m,
+                Price = 100m,
+                Date = DateTime.Today
+            });
+        context.SaveChanges();
+
+        Assert.Equal(0.3m, context.GetAvailableQuantity(user.Id, asset.Id));
+    }
+
+    [Fact]
+    public void PlaceOrder_QuantityWithExcessPrecision_IsRejected()
+    {
+        using var connection = AuthenticationServiceTests.CreateOpenConnection();
+        using var context = CreateContext(connection);
+        var seller = AuthenticationServiceTests.CreateUser("seller");
+        var asset = SeedAsset(context, seller, 5);
+        var session = new UserSession();
+        session.SignIn(seller);
+        var service = new TradingService(context, session);
+
+        var result = service.PlaceOrder(asset.Id, OrderSide.Sell, OrderType.Limit, 0.1234567m, 100m);
+
+        Assert.False(result.Success);
+        Assert.Empty(context.ExchangeOrders);
+    }
+
     private static InvestmentDbContext CreateContext(Microsoft.Data.Sqlite.SqliteConnection connection)
     {
         var context = AuthenticationServiceTests.CreateContext(connection);

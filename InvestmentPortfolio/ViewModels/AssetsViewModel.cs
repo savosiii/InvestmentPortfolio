@@ -130,9 +130,10 @@ public class AssetsViewModel : ViewModelBase
             return;
         }
 
-        if (!DecimalInput.TryParse(CurrentPriceText, out var currentPrice) || currentPrice < 0)
+        if (!DecimalInput.TryParseNonNegative(CurrentPriceText, out var currentPrice))
         {
-            _dialogService.ShowError("Текущая цена должна быть положительным числом или нулём.");
+            _dialogService.ShowError(
+                "Текущая цена должна быть неотрицательным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
             return;
         }
 

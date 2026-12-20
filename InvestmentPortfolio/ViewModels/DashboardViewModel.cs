@@ -17,12 +17,12 @@ public class DashboardViewModel : ViewModelBase
 {
     private static readonly SKColor[] AllocationColors =
     [
-        new SKColor(147, 181, 225),
-        new SKColor(168, 195, 188),
-        new SKColor(216, 190, 168),
-        new SKColor(183, 179, 214),
-        new SKColor(168, 189, 212),
-        new SKColor(197, 203, 211)
+        new SKColor(61, 139, 255),
+        new SKColor(22, 199, 132),
+        new SKColor(247, 183, 49),
+        new SKColor(155, 107, 255),
+        new SKColor(43, 217, 199),
+        new SKColor(255, 138, 61)
     ];
 
     private readonly InvestmentDbContext _context;
@@ -112,9 +112,9 @@ public class DashboardViewModel : ViewModelBase
         private set => SetProperty(ref _valueAxes, value);
     }
 
-    public SolidColorPaint ChartTextPaint { get; } = new(new SKColor(75, 85, 80));
+    public SolidColorPaint ChartTextPaint { get; } = new(new SKColor(138, 149, 167));
 
-    public SolidColorPaint TooltipBackgroundPaint { get; } = new(new SKColor(255, 255, 255, 245));
+    public SolidColorPaint TooltipBackgroundPaint { get; } = new(new SKColor(28, 37, 51, 245));
 
     public bool HasOperations
     {
@@ -222,7 +222,7 @@ public class DashboardViewModel : ViewModelBase
             dateLabels.Add(operation.Date.ToString("dd.MM.yyyy"));
         }
 
-        var lineColor = new SKColor(37, 99, 235);
+        var lineColor = new SKColor(61, 139, 255);
         InvestedSeries =
         [
             new LineSeries<decimal>
@@ -249,7 +249,8 @@ public class DashboardViewModel : ViewModelBase
             new Axis
             {
                 LabelsPaint = ChartTextPaint,
-                TextSize = 11
+                TextSize = 11,
+                SeparatorsPaint = new SolidColorPaint(new SKColor(42, 52, 66))
             }
         ];
     }

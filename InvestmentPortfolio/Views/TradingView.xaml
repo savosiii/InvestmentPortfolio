@@ -33,27 +33,33 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel>
                         <TextBlock Text="Брокерский счёт" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding CashBalance, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding CashBalance, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="Доступно" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding AvailableCash, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding AvailableCash, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="В резерве" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding ReservedCash, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding ReservedCash, StringFormat='{}{0:N2} ₽'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
                     <StackPanel Grid.Column="3">
                         <TextBlock Text="Лучшая покупка" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding BestBid, StringFormat='{}{0:N2} ₽', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding BestBid, StringFormat='{}{0:N2} ₽', TargetNullValue='—', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource BuyTextStyle}" />
                     </StackPanel>
                     <StackPanel Grid.Column="4">
                         <TextBlock Text="Лучшая продажа" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding BestAsk, StringFormat='{}{0:N2} ₽', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding BestAsk, StringFormat='{}{0:N2} ₽', TargetNullValue='—', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource SellTextStyle}" />
                     </StackPanel>
                     <StackPanel Grid.Column="5">
                         <TextBlock Text="Спред" Foreground="{StaticResource MutedBrush}" FontSize="11" />
-                        <TextBlock Text="{Binding Spread, StringFormat='{}{0:N2} ₽', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0" />
+                        <TextBlock Text="{Binding Spread, StringFormat='{}{0:N2} ₽', TargetNullValue='—', FallbackValue='—'}" FontWeight="SemiBold" FontSize="16" Margin="0,3,0,0"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
                     <Button Grid.Column="6" Content="Обновить" Command="{Binding RefreshCommand}"
                             Style="{StaticResource SecondaryButtonStyle}" VerticalAlignment="Center" Padding="12,5" />
@@ -99,12 +105,15 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
-                            <TextBlock Text="Покупка · Bid" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="4,0,0,5" />
+                            <TextBlock Text="Покупка · Bid" Foreground="{StaticResource BuyBrush}" FontWeight="SemiBold" Margin="4,0,0,5" />
                             <DataGrid Grid.Row="1" ItemsSource="{Binding Bids}" RowHeight="29" HeadersVisibility="Column">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*" />
-                                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*" />
-                                    <DataGridTextColumn Header="Заявки" Binding="{Binding OrderCount}" Width="55" />
+                                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*"
+                                                        ElementStyle="{StaticResource BuyTextStyle}" />
+                                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*"
+                                                        ElementStyle="{StaticResource MonoTextStyle}" />
+                                    <DataGridTextColumn Header="Заявки" Binding="{Binding OrderCount}" Width="55"
+                                                        ElementStyle="{StaticResource MonoTextStyle}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
@@ -113,12 +122,15 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
-                            <TextBlock Text="Продажа · Ask" Foreground="{StaticResource DangerBrush}" FontWeight="SemiBold" Margin="4,0,0,5" />
+                            <TextBlock Text="Продажа · Ask" Foreground="{StaticResource SellBrush}" FontWeight="SemiBold" Margin="4,0,0,5" />
                             <DataGrid Grid.Row="1" ItemsSource="{Binding Asks}" RowHeight="29" HeadersVisibility="Column">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*" />
-                                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*" />
-                                    <DataGridTextColumn Header="Заявки" Binding="{Binding OrderCount}" Width="55" />
+                                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*"
+                                                        ElementStyle="{StaticResource SellTextStyle}" />
+                                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*"
+                                                        ElementStyle="{StaticResource MonoTextStyle}" />
+                                    <DataGridTextColumn Header="Заявки" Binding="{Binding OrderCount}" Width="55"
+                                                        ElementStyle="{StaticResource MonoTextStyle}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
@@ -126,10 +138,14 @@
                     <TextBlock Grid.Row="2" Text="Последние сделки" Style="{StaticResource SectionTitleStyle}" Margin="14,4,14,8" />
                     <DataGrid Grid.Row="3" ItemsSource="{Binding RecentTrades}" RowHeight="29" Margin="10,0,10,10">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Время" Binding="{Binding Date, StringFormat={}{0:HH:mm:ss}}" Width="90" />
-                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*" />
-                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*" />
-                            <DataGridTextColumn Header="Объём" Binding="{Binding Volume, StringFormat={}{0:N2}}" Width="*" />
+                            <DataGridTextColumn Header="Время" Binding="{Binding Date, StringFormat={}{0:HH:mm:ss}}" Width="90"
+                                                ElementStyle="{StaticResource MonoTextStyle}" />
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*"
+                                                ElementStyle="{StaticResource MonoTextStyle}" />
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="*"
+                                                ElementStyle="{StaticResource MonoTextStyle}" />
+                            <DataGridTextColumn Header="Объём" Binding="{Binding Volume, StringFormat={}{0:N2}}" Width="*"
+                                                ElementStyle="{StaticResource MonoTextStyle}" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
@@ -215,11 +231,11 @@
                             <DataGridTextColumn Header="Актив" Binding="{Binding Asset.Ticker}" Width="75" />
                             <DataGridTextColumn Header="Сторона" Binding="{Binding SideName}" Width="80" />
                             <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="85" />
-                            <DataGridTextColumn Header="Цена" Binding="{Binding LimitPrice, StringFormat={}{0:N2}, FallbackValue=Рынок}" Width="90" />
+                            <DataGridTextColumn Header="Цена" Binding="{Binding LimitPrice, StringFormat={}{0:N2}, TargetNullValue=Рынок, FallbackValue=Рынок}" Width="90" />
                             <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, StringFormat={}{0:0.######}}" Width="80" />
                             <DataGridTextColumn Header="Исполнено" Binding="{Binding ExecutedQuantity, StringFormat={}{0:0.######}}" Width="85" />
                             <DataGridTextColumn Header="Остаток" Binding="{Binding RemainingQuantity, StringFormat={}{0:0.######}}" Width="80" />
-                            <DataGridTextColumn Header="Средняя" Binding="{Binding AveragePrice, StringFormat={}{0:N2}, FallbackValue=—}" Width="90" />
+                            <DataGridTextColumn Header="Средняя" Binding="{Binding AveragePrice, StringFormat={}{0:N2}, TargetNullValue=—, FallbackValue=—}" Width="90" />
                             <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="*" />
                         </DataGrid.Columns>
                     </DataGrid>

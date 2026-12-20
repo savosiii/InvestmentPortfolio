@@ -244,6 +244,29 @@ public class OperationsEnhancementTests
         Assert.Equal(1234.5m, result);
     }
 
+    [Theory]
+    [InlineData("0.000001", true)]
+    [InlineData("42", true)]
+    [InlineData("999999999999.999999", true)]
+    [InlineData("0", false)]
+    [InlineData("-1", false)]
+    [InlineData("1.0000001", false)]
+    [InlineData("1000000000000", false)]
+    public void DecimalInput_TryParsePositive_ValidatesRangeAndScale(string raw, bool expected)
+    {
+        Assert.Equal(expected, DecimalInput.TryParsePositive(raw, out _));
+    }
+
+    [Theory]
+    [InlineData("0", true)]
+    [InlineData("10.25", true)]
+    [InlineData("-0.01", false)]
+    [InlineData("10.1234567", false)]
+    public void DecimalInput_TryParseNonNegative_ValidatesRangeAndScale(string raw, bool expected)
+    {
+        Assert.Equal(expected, DecimalInput.TryParseNonNegative(raw, out _));
+    }
+
     private static InvestmentTransaction CreateTransaction(
         User user,
         Asset asset,

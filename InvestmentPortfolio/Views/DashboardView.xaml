@@ -28,13 +28,15 @@
 
                     <StackPanel Margin="18,15">
                         <TextBlock Text="Вложено" Style="{StaticResource FieldLabelStyle}" />
-                        <TextBlock Text="{Binding TotalInvested, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding TotalInvested, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
 
                     <Border Grid.Column="1" Width="1" Background="{StaticResource BorderBrush}" HorizontalAlignment="Left" />
                     <StackPanel Grid.Column="1" Margin="18,15">
                         <TextBlock Text="Текущая стоимость" Style="{StaticResource FieldLabelStyle}" />
-                        <TextBlock Text="{Binding CurrentValue, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding CurrentValue, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold"
+                                   Style="{StaticResource MonoTextStyle}" />
                         <TextBlock Text="{Binding OpenPositionsCount, StringFormat='Открытых позиций: {0}'}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
 
@@ -42,14 +44,17 @@
                     <StackPanel Grid.Column="2" Margin="18,15">
                         <TextBlock Text="Финансовый результат" Style="{StaticResource FieldLabelStyle}" />
                         <TextBlock Text="{Binding TotalProfit, StringFormat='{}{0:N2} ₽'}" FontSize="20" FontWeight="SemiBold"
-                                   Foreground="{Binding TotalProfit, Converter={StaticResource ProfitBrushConverter}}" />
+                                   Foreground="{Binding TotalProfit, Converter={StaticResource ProfitBrushConverter}}"
+                                   Style="{StaticResource MonoTextStyle}" />
                     </StackPanel>
 
                     <Border Grid.Column="3" Width="1" Background="{StaticResource BorderBrush}" HorizontalAlignment="Left" />
                     <Grid Grid.Column="3" Margin="18,15">
                         <StackPanel>
                             <TextBlock Text="Доходность" Style="{StaticResource FieldLabelStyle}" />
-                            <TextBlock Text="{Binding ReturnPercent, StringFormat='{}{0:N2}%'}" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding ReturnPercent, StringFormat='{}{0:N2}%'}" FontSize="20" FontWeight="SemiBold"
+                                       Foreground="{Binding ReturnPercent, Converter={StaticResource ProfitBrushConverter}}"
+                                       Style="{StaticResource MonoTextStyle}" />
                         </StackPanel>
                         <Button Content="Обновить" Style="{StaticResource SecondaryButtonStyle}"
                                 Command="{Binding RefreshCommand}" HorizontalAlignment="Right" VerticalAlignment="Center"

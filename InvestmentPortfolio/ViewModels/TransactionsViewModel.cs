@@ -322,21 +322,24 @@ public class TransactionsViewModel : ViewModelBase
             return;
         }
 
-        if (!DecimalInput.TryParse(QuantityText, out var quantity) || quantity <= 0)
+        if (!DecimalInput.TryParsePositive(QuantityText, out var quantity))
         {
-            _dialogService.ShowError("Количество должно быть больше нуля.");
+            _dialogService.ShowError(
+                "Количество должно быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
             return;
         }
 
-        if (!DecimalInput.TryParse(PriceText, out var price) || price <= 0)
+        if (!DecimalInput.TryParsePositive(PriceText, out var price))
         {
-            _dialogService.ShowError("Цена операции должна быть больше нуля.");
+            _dialogService.ShowError(
+                "Цена операции должна быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
             return;
         }
 
-        if (!DecimalInput.TryParse(CommissionText, out var commission) || commission < 0)
+        if (!DecimalInput.TryParseNonNegative(CommissionText, out var commission))
         {
-            _dialogService.ShowError("Комиссия должна быть положительным числом или нулём.");
+            _dialogService.ShowError(
+                "Комиссия должна быть неотрицательным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
             return;
         }
 

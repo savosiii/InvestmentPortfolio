@@ -4,6 +4,9 @@ namespace InvestmentPortfolio.Services;
 
 public static class DecimalInput
 {
+    public const int MaxScale = 6;
+    public const decimal MaxAmount = 999_999_999_999.999999m;
+
     public static bool TryParse(string? value, out decimal result)
     {
         var normalized = value?.Trim()
@@ -14,4 +17,33 @@ public static class DecimalInput
         return decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.GetCultureInfo("ru-RU"), out result)
             || decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out result);
     }
+
+    public static bool TryParsePositive(string? value, out decimal result)
+    {
+        if (!TryParse(value, out result) || !IsValidPositiveAmount(result))
+        {
+            result = 0;
+            return false;
+        }
+
+        return true;
+    }
+
+    public static bool TryParseNonNegative(string? value, out decimal result)
+    {
+        if (!TryParse(value, out result) || !IsValidAmount(result))
+        {
+            result = 0;
+            return false;
+        }
+
+        return true;
+    }
+
+    public static bool IsValidPositiveAmount(decimal value) => value > 0 && IsValidAmount(value);
+
+    private static bool IsValidAmount(decimal value) =>
+        value >= 0
+        && value <= MaxAmount
+        && decimal.Round(value, MaxScale) == value;
 }

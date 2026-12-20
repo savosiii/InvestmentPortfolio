@@ -17,15 +17,15 @@ public class InvestmentDbContext(DbContextOptions<InvestmentDbContext> options) 
 
     public decimal GetAvailableQuantity(int userId, int assetId)
     {
-        return Database.SqlQuery<decimal>($"""
-            SELECT COALESCE(SUM(
-                CASE Type
-                    WHEN 'Buy' THEN CAST(Quantity AS REAL)
-                    ELSE -CAST(Quantity AS REAL)
-                END), 0) AS Value
-            FROM Transactions
-            WHERE UserId = {userId} AND AssetId = {assetId}
-            """).Single();
+        var operations = Transactions
+            .AsNoTracking()
+            .Where(transaction => transaction.UserId == userId && transaction.AssetId == assetId)
+            .Select(transaction => new { transaction.Type, transaction.Quantity })
+            .ToList();
+
+        return operations.Sum(transaction => transaction.Type == TransactionType.Buy
+            ? transaction.Quantity
+            : -transaction.Quantity);
     }
 
     public decimal GetReservedQuantity(int userId, int assetId, int? excludedOrderId = null)
