@@ -91,7 +91,7 @@ dotnet run --project InvestmentPortfolio/InvestmentPortfolio.csproj
 
 [Открыть редактируемый SVG](docs/assets/database-er.svg)
 
-Диаграмма в нотации Crow's Foot описывает логическую модель EF Core: 5 таблиц (`Users`, `Assets`, `Transactions`, `ExchangeOrders`, `PortfolioTargets`) и 8 внешних ключей. Линии связей не пересекаются, а кардинальность, правило `ON DELETE` и необязательные ключи указаны у самих связей.
+Диаграмма описывает логическую модель EF Core: 5 таблиц (`Users`, `Assets`, `Transactions`, `ExchangeOrders`, `PortfolioTargets`) и 8 внешних ключей. Связи разведены по полям и подписаны кратностью; `NULL` отмечает необязательные внешние ключи.
 
 Диаграмма строится скриптом [`docs/generate_er_diagram.py`](docs/generate_er_diagram.py):
 
