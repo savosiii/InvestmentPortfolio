@@ -91,6 +91,16 @@ dotnet run --project InvestmentPortfolio/InvestmentPortfolio.csproj
 
 [Открыть редактируемый SVG](docs/assets/database-er.svg)
 
+Диаграмма в нотации Crow's Foot описывает логическую модель EF Core: 5 таблиц (`Users`, `Assets`, `Transactions`, `ExchangeOrders`, `PortfolioTargets`) и 8 внешних ключей. Линии связей не пересекаются, а кардинальность, правило `ON DELETE` и необязательные ключи указаны у самих связей.
+
+Диаграмма строится скриптом [`docs/generate_er_diagram.py`](docs/generate_er_diagram.py):
+
+```bash
+python docs/generate_er_diagram.py --png
+```
+
+SVG создаётся без дополнительных зависимостей; для PNG нужен установленный Chrome или Edge.
+
 ## SQL
 
 Основные запросы находятся в `InvestmentPortfolio/Data/PortfolioQueries.sql`: остатки активов, позиции портфеля, история операций и сделки между пользователями. Доступное количество в приложении рассчитывается в `InvestmentDbContext.GetAvailableQuantity` суммированием `decimal` в памяти — это позволяет избежать погрешности при дробных количествах активов.
