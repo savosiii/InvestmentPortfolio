@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «TransactionType» приложения.
 namespace InvestmentPortfolio.Models;
 
 public enum TransactionType

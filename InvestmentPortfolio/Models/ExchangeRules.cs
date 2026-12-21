@@ -1,3 +1,4 @@
+// Назначение: Определяет комиссию биржи и правила резерва средств по заявкам.
 namespace InvestmentPortfolio.Models;
 
 public static class ExchangeRules
@@ -15,6 +16,7 @@ public static class ExchangeRules
         }
 
         var remainingValue = order.RemainingQuantity * order.LimitPrice!.Value;
+        // Комиссия заявки округляется от всего оборота, поэтому резервируем только ещё не оплаченную часть.
         var remainingCommission = CalculateCommission(order.ExecutedValue + remainingValue) - order.CommissionPaid;
         return remainingValue + remainingCommission;
     }

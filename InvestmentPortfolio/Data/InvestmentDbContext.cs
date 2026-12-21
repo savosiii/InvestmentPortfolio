@@ -1,3 +1,4 @@
+// Назначение: Контекст Entity Framework для моделей и таблиц базы данных.
 using InvestmentPortfolio.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -42,11 +43,13 @@ public class InvestmentDbContext(DbContextOptions<InvestmentDbContext> options) 
     }
 
     public decimal GetTradableQuantity(int userId, int assetId, int? excludedOrderId = null) =>
+        // Количество для новой сделки — фактический остаток минус объём активных заявок на продажу.
         GetAvailableQuantity(userId, assetId) - GetReservedQuantity(userId, assetId, excludedOrderId);
 
     public decimal GetAvailableCash(int userId, int? excludedOrderId = null)
     {
         var balance = Users.Where(user => user.Id == userId).Select(user => user.CashBalance).Single();
+        // Для лимитной покупки резервируется остаток стоимости и комиссии; исполненная часть уже списана с баланса.
         var reserved = ExchangeOrders
             .Where(order => order.UserId == userId
                 && order.Side == OrderSide.Buy

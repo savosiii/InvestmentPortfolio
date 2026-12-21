@@ -1,3 +1,4 @@
+// Назначение: Создаёт контекст базы данных для инструментов Entity Framework.
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 

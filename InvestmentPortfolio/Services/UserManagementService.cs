@@ -1,3 +1,4 @@
+// Назначение: Управляет пользователями и их учётными записями.
 using InvestmentPortfolio.Data;
 using InvestmentPortfolio.Models;
 using Microsoft.EntityFrameworkCore;

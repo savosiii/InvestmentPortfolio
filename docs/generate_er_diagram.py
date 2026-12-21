@@ -1,3 +1,4 @@
+# Назначение: Строит диаграмму связей таблиц базы данных.
 #!/usr/bin/env python3
 """Write the hand-laid-out InvestmentPortfolio ER diagram."""
 

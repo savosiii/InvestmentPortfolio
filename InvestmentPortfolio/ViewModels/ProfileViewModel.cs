@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Profile».
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;
 using InvestmentPortfolio.Services;

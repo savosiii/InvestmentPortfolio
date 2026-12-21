@@ -1,3 +1,4 @@
+// Назначение: Содержит логику взаимодействия экрана «AdminView.xaml» с интерфейсом.
 using System.Windows;
 using System.Windows.Controls;
 using InvestmentPortfolio.ViewModels;

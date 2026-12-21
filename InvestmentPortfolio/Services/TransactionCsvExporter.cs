@@ -1,3 +1,4 @@
+// Назначение: Экспортирует историю операций в CSV-файл.
 using System.Globalization;
 using System.Text;
 using InvestmentPortfolio.Models;
@@ -34,6 +35,7 @@ public static class TransactionCsvExporter
     private static string EscapeText(string value)
     {
         var trimmed = value.TrimStart();
+        // Экранируем формульные префиксы, чтобы текст из БД не запускался как формула в Excel.
         if (trimmed.Length > 0 && (trimmed[0] == '=' || trimmed[0] == '+' || trimmed[0] == '-' || trimmed[0] == '@'))
         {
             return Escape($"'{value}");
@@ -44,6 +46,7 @@ public static class TransactionCsvExporter
 
     private static string Escape(string value)
     {
+        // В CSV кавычки внутри поля удваиваются, а поле целиком заключается в кавычки.
         if (value.Contains(';') || value.Contains('"') || value.Contains('\n') || value.Contains('\r'))
         {
             return $"\"{value.Replace("\"", "\"\"")}\"";

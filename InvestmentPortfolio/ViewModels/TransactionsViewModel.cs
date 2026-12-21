@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Transactions».
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text;

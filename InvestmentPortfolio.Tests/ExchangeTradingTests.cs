@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «ExchangeTradingTests».
 using InvestmentPortfolio.Data;
 using InvestmentPortfolio.Models;
 using InvestmentPortfolio.Services;

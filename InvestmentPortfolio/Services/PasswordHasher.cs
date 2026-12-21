@@ -1,3 +1,4 @@
+// Назначение: Хеширует и проверяет пароли пользователей.
 using System.Security.Cryptography;
 
 namespace InvestmentPortfolio.Services;
@@ -10,6 +11,7 @@ public static class PasswordHasher
 
     public static (string Hash, string Salt) HashPassword(string password)
     {
+        // Уникальная соль не позволяет одинаковым паролям иметь одинаковые хеши.
         var salt = RandomNumberGenerator.GetBytes(SaltSize);
         var hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, Iterations, HashAlgorithmName.SHA256, HashSize);
         return (Convert.ToBase64String(hash), Convert.ToBase64String(salt));
@@ -28,6 +30,7 @@ public static class PasswordHasher
 
             var actualHash = Rfc2898DeriveBytes.Pbkdf2(
                 password, saltBytes, Iterations, HashAlgorithmName.SHA256, HashSize);
+            // Сравнение за постоянное время не раскрывает совпадение по длительности проверки.
             return CryptographicOperations.FixedTimeEquals(actualHash, expectedHash);
         }
         catch (FormatException)

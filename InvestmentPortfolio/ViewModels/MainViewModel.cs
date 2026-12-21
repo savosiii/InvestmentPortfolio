@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Main».
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;
 using InvestmentPortfolio.Services;
@@ -93,6 +94,7 @@ public class MainViewModel : ViewModelBase
             return;
         }
 
+        // При смене экрана освобождаем его контекст БД, прежде чем создавать следующий.
         CurrentViewModel?.Dispose();
         CurrentViewModel = _viewModelFactory.Create<T>();
         NotifyNavigationChanged();

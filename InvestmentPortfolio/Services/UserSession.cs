@@ -1,3 +1,4 @@
+// Назначение: Хранит сведения о текущем вошедшем пользователе.
 using InvestmentPortfolio.Models;
 
 namespace InvestmentPortfolio.Services;

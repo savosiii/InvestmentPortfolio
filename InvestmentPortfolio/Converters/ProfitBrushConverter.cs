@@ -1,3 +1,4 @@
+// Назначение: Преобразует финансовый результат в цвет для интерфейса.
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;

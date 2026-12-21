@@ -1,3 +1,4 @@
+// Назначение: Разбирает и проверяет денежные значения, введённые пользователем.
 using System.Globalization;
 
 namespace InvestmentPortfolio.Services;
@@ -9,6 +10,7 @@ public static class DecimalInput
 
     public static bool TryParse(string? value, out decimal result)
     {
+        // Пользователь может вставить число с пробелами-разделителями и вводить запятую или точку.
         var normalized = value?.Trim()
             .Replace(" ", string.Empty)
             .Replace("\u00A0", string.Empty)

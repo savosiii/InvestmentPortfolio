@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Trading».
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;
@@ -347,6 +348,7 @@ public class TradingViewModel : ViewModelBase
             .Select(order => new OrderBookEntry(order.Side, order.LimitPrice!.Value, order.RemainingQuantity))
             .ToList();
 
+        // Стакан показывает агрегированные уровни цены, а не отдельные заявки пользователей.
         foreach (var level in GetLevels(orders, OrderSide.Buy).Take(8))
         {
             Bids.Add(level);
@@ -367,6 +369,7 @@ public class TradingViewModel : ViewModelBase
     {
         return orders
             .Where(order => order.Side == side)
+            // Объединяем остатки всех заявок с одной ценой в один уровень стакана.
             .GroupBy(order => order.Price)
             .Select(group => new OrderBookLevel
             {

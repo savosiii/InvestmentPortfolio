@@ -1,3 +1,4 @@
+// Назначение: Определяет операции аутентификации пользователя.
 namespace InvestmentPortfolio.Services;
 
 public interface IAuthenticationService

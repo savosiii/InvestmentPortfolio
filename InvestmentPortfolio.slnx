@@ -1,3 +1,4 @@
+<!-- Назначение: Определяет структуру проекта приложения и его зависимости. -->
 <Solution>
   <Project Path="InvestmentPortfolio/InvestmentPortfolio.csproj" />
   <Project Path="InvestmentPortfolio.Tests/InvestmentPortfolio.Tests.csproj" />

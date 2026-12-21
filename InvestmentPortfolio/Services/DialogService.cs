@@ -1,3 +1,4 @@
+// Назначение: Показывает диалоговые окна приложения.
 using System.Windows;
 
 namespace InvestmentPortfolio.Services;

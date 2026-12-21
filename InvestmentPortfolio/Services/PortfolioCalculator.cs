@@ -1,3 +1,4 @@
+// Назначение: Рассчитывает позиции и финансовые показатели инвестиционного портфеля.
 using InvestmentPortfolio.Models;
 
 namespace InvestmentPortfolio.Services;
@@ -16,6 +17,7 @@ public static class PortfolioCalculator
             var soldQuantity = sales.Sum(transaction => transaction.Quantity);
             var quantity = purchasedQuantity - soldQuantity;
 
+            // Скрываем активы без покупок; нулевой остаток после продажи сохраняем для показа результата сделок.
             if (quantity <= 0 && purchases.Count == 0)
             {
                 continue;
@@ -25,6 +27,7 @@ public static class PortfolioCalculator
             var saleAmount = sales.Sum(transaction => transaction.Quantity * transaction.Price - transaction.Commission);
             var marketValue = quantity * asset.CurrentPrice;
             var averagePrice = purchasedQuantity == 0 ? 0 : purchaseAmount / purchasedQuantity;
+            // Сводный результат складывает текущую стоимость остатка с уже полученной выручкой от продаж.
             var financialResult = marketValue + saleAmount - purchaseAmount;
 
             positions.Add(new PortfolioPosition

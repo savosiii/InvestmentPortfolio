@@ -1,3 +1,4 @@
+// Назначение: Команда для привязки действий ViewModel к элементам интерфейса.
 using System.Windows.Input;
 
 namespace InvestmentPortfolio.Commands;

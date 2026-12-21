@@ -1,3 +1,4 @@
+// Назначение: Представляет результат выполнения операции сервиса.
 namespace InvestmentPortfolio.Services;
 
 public record ServiceResult(bool Success, string Message)

@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «TradingAssetItem» приложения.
 namespace InvestmentPortfolio.Models;
 
 public class TradingAssetItem

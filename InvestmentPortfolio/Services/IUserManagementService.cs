@@ -1,3 +1,4 @@
+// Назначение: Определяет операции управления учётными записями.
 namespace InvestmentPortfolio.Services;
 
 public interface IUserManagementService

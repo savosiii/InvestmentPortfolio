@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «User» приложения.
 namespace InvestmentPortfolio.Models;
 
 public class User

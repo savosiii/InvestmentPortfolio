@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Admin».
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;

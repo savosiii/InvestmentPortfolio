@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «AssetType» приложения.
 namespace InvestmentPortfolio.Models;
 
 public enum AssetType

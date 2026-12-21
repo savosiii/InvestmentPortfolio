@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «DashboardViewModelTests».
 using InvestmentPortfolio.Models;
 using InvestmentPortfolio.Services;
 using InvestmentPortfolio.ViewModels;

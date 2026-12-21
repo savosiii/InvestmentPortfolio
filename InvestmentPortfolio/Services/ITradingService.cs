@@ -1,3 +1,4 @@
+// Назначение: Определяет операции биржевой торговли.
 using InvestmentPortfolio.Models;
 
 namespace InvestmentPortfolio.Services;

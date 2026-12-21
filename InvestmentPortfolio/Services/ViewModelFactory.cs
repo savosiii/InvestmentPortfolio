@@ -1,3 +1,4 @@
+// Назначение: Создаёт ViewModel с необходимыми зависимостями.
 using InvestmentPortfolio.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 

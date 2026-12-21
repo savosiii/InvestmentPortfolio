@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «App.xaml».
 using System.IO;
 using System.Windows;
 using InvestmentPortfolio.Data;

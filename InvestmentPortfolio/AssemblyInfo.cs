@@ -1,3 +1,4 @@
+// Назначение: Настройки и метаданные сборки приложения.
 using System.Windows;
 
 [assembly: ThemeInfo(

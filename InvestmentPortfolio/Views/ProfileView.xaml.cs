@@ -1,3 +1,4 @@
+// Назначение: Содержит логику взаимодействия экрана «ProfileView.xaml» с интерфейсом.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;

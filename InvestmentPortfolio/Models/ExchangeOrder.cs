@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «ExchangeOrder» приложения.
 namespace InvestmentPortfolio.Models;
 
 public enum OrderSide

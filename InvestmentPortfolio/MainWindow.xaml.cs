@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «MainWindow.xaml».
 using System.Windows;
 
 namespace InvestmentPortfolio;

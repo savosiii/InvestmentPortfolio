@@ -1,3 +1,4 @@
+// Назначение: Базовый класс ViewModel с поддержкой уведомления об изменениях.
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 

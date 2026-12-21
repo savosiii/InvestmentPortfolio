@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «PortfolioCalculatorTests».
 using InvestmentPortfolio.Models;
 using InvestmentPortfolio.Services;
 using Xunit;

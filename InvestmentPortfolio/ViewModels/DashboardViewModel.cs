@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Dashboard».
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Input;
@@ -213,6 +214,7 @@ public class DashboardViewModel : ViewModelBase
         var dateLabels = new List<string>();
         var runningTotal = 0m;
 
+        // График отражает чистый вложенный капитал: покупки увеличивают его, продажи уменьшают на чистую выручку.
         foreach (var operation in operations)
         {
             runningTotal += operation.Type == TransactionType.Buy
@@ -276,6 +278,7 @@ public class DashboardViewModel : ViewModelBase
         }
 
         var total = Positions.Sum(position => position.TargetAllocationPercent);
+        // Разрешаем пустой план; если веса заданы, их сумма должна составлять 100% с допуском на округление.
         if (total > 0 && Math.Abs(total - 100) > 0.001m)
         {
             _dialogService.ShowError($"Сумма целевых весов должна быть равна 100%. Сейчас: {total:0.##}%.");

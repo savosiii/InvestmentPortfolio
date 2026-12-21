@@ -1,4 +1,5 @@
-﻿using System;
+// Назначение: Миграция схемы базы данных: 20261211103922_InitialCreate.
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable

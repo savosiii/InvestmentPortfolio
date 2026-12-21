@@ -1,3 +1,4 @@
+// Назначение: Проверяет учётные данные и выполняет вход пользователя.
 using InvestmentPortfolio.Data;
 using InvestmentPortfolio.Models;
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +46,7 @@ public class AuthenticationService(
             return ServiceResult.Error("Пароли не совпадают.");
         }
 
+        // Нормализованное имя позволяет считать разные регистры одним логином.
         var normalizedUsername = Normalize(trimmedUsername);
         if (context.Users.Any(user => user.NormalizedUsername == normalizedUsername))
         {

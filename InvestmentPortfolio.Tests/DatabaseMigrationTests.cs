@@ -1,3 +1,4 @@
+// Назначение: Содержит настройки и метаданные «DatabaseMigrationTests».
 using InvestmentPortfolio.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;

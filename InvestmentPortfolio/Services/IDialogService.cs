@@ -1,3 +1,4 @@
+// Назначение: Определяет операции показа диалоговых окон.
 namespace InvestmentPortfolio.Services;
 
 public interface IDialogService

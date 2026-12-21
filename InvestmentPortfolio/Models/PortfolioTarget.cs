@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «PortfolioTarget» приложения.
 namespace InvestmentPortfolio.Models;
 
 public class PortfolioTarget

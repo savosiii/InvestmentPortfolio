@@ -1,3 +1,4 @@
+// Назначение: Обрабатывает биржевые заявки и сделки.
 using System.Data;
 using InvestmentPortfolio.Data;
 using InvestmentPortfolio.Models;
@@ -32,6 +33,7 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
                 "Цена лимитной заявки должна быть положительным числом не более чем с 6 знаками после запятой и в допустимом диапазоне.");
         }
 
+        // Сериализуем проверку остатков и создание заявки, чтобы параллельные заявки не потратили один резерв дважды.
         using var databaseTransaction = context.Database.BeginTransaction(IsolationLevel.Serializable);
         var userId = session.CurrentUser.Id;
         var user = context.Users.SingleOrDefault(item => item.Id == userId && !item.IsBlocked);
@@ -143,6 +145,7 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
                     && !order.User.IsBlocked)
                 .ToList()
                 .Where(order => IsPriceCompatible(incomingOrder, order))
+                // Сначала лучшая цена, затем время размещения и ID для стабильного приоритета исполнения.
                 .OrderBy(order => oppositeSide == OrderSide.Buy ? -order.LimitPrice : order.LimitPrice)
                 .ThenBy(order => order.CreatedAt)
                 .ThenBy(order => order.Id)
@@ -151,6 +154,7 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
             var matched = false;
             foreach (var restingOrder in candidates)
             {
+                // Сделка проходит по цене уже стоявшей в стакане заявки; при равной цене раньше исполняется старая.
                 var price = restingOrder.LimitPrice!.Value;
                 var buyOrder = incomingOrder.Side == OrderSide.Buy ? incomingOrder : restingOrder;
                 var sellOrder = incomingOrder.Side == OrderSide.Sell ? incomingOrder : restingOrder;
@@ -271,6 +275,7 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
     }
 
     private static decimal GetIncrementalCommission(ExchangeOrder order, decimal value) =>
+        // Комиссия считается от общего оборота заявки, поэтому берём разницу с уже начисленной суммой.
         ExchangeRules.CalculateCommission(order.ExecutedValue + value) - order.CommissionPaid;
 
     private static decimal LimitBuyQuantityByAvailableCash(
@@ -295,6 +300,7 @@ public class TradingService(InvestmentDbContext context, UserSession session) : 
             return requestedQuantity;
         }
 
+        // Ищем максимум в целых миллионных долях: это точность количества, проверяемая при вводе заявки.
         var low = 0L;
         var high = decimal.ToInt64(decimal.Truncate(requestedQuantity * 1_000_000m));
         while (low < high)

@@ -1,4 +1,5 @@
-﻿using System;
+// Назначение: Миграция схемы базы данных: 20261218113021_ExchangeTrading.
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable

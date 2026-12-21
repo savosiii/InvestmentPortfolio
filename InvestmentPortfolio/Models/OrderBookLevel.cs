@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «OrderBookLevel» приложения.
 namespace InvestmentPortfolio.Models;
 
 public class OrderBookLevel

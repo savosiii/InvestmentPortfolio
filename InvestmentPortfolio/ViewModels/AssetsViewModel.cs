@@ -1,3 +1,4 @@
+// Назначение: Подготавливает данные и команды для экрана «Assets».
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using InvestmentPortfolio.Commands;

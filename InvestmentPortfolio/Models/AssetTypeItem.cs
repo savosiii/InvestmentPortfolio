@@ -1,3 +1,4 @@
+// Назначение: Описывает модель данных «AssetTypeItem» приложения.
 namespace InvestmentPortfolio.Models;
 
 public record AssetTypeItem(AssetType Value, string Name)

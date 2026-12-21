@@ -1,3 +1,4 @@
+// Назначение: Определяет создание ViewModel приложения.
 using InvestmentPortfolio.ViewModels;
 
 namespace InvestmentPortfolio.Services;

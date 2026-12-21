@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+// Назначение: Миграция схемы базы данных: 20261215115100_PortfolioEnhancements.
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 

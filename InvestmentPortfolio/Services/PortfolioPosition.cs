@@ -1,3 +1,4 @@
+// Назначение: Хранит рассчитанные показатели позиции актива в портфеле.
 using System.ComponentModel;
 
 namespace InvestmentPortfolio.Services;

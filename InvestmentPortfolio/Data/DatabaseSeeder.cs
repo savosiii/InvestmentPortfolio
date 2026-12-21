@@ -1,3 +1,4 @@
+// Назначение: Создаёт начальные данные приложения в базе данных.
 using InvestmentPortfolio.Models;
 using InvestmentPortfolio.Services;
 using Microsoft.EntityFrameworkCore;
